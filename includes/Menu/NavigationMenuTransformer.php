@@ -2,26 +2,26 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Menu;
+namespace MediaWiki\Skins\CitizenTardis\Menu;
 
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use SkinTemplate;
 
 /**
- * Applies Citizen's decoration to the navigation menus MediaWiki builds
+ * Applies CitizenTardis's decoration to the navigation menus MediaWiki builds
  * for a page: icons, Codex button classes, and the menu reshuffling the
  * skin's header and user menu expect.
  *
  * This is not a hook handler. MediaWiki has no hook that fires late
  * enough to see every other extension's SkinTemplateNavigation changes
- * (T287622), so SkinCitizen invokes this directly after the core hooks
+ * (T287622), so SkinCitizenTardis invokes this directly after the core hooks
  * have run.
  *
  * transform() checks the skin name because
- * SkinCitizen::runOnSkinTemplateNavigationHooks() is protected and
- * inherited: a skin declared as `class SkinFoo extends SkinCitizen` and
+ * SkinCitizenTardis::runOnSkinTemplateNavigationHooks() is protected and
+ * inherited: a skin declared as `class SkinFoo extends SkinCitizenTardis` and
  * registered under its own name reaches this code, and decorating its
- * menus would land Citizen's markup in the HTML cached for that skin.
+ * menus would land CitizenTardis's markup in the HTML cached for that skin.
  */
 final class NavigationMenuTransformer {
 
@@ -31,7 +31,7 @@ final class NavigationMenuTransformer {
 	 *
 	 * The mounted panel previews the same number while it fetches — keep in
 	 * step with PLACEHOLDER_ROWS in
-	 * resources/skins.citizen.notifications/components/App.vue.
+	 * resources/skins.citizen-tardis.notifications/components/App.vue.
 	 */
 	private const NOTIFICATIONS_PLACEHOLDER_ROWS = 5;
 
@@ -51,11 +51,11 @@ final class NavigationMenuTransformer {
 	 * @param SkinTemplate $skin
 	 * @param array &$links Navigation menus, modified in place
 	 * @return array|null Merged notification data, or null when the skin is not
-	 *   Citizen (in which case $links is untouched) or Echo supplied no badges.
+	 *   CitizenTardis (in which case $links is untouched) or Echo supplied no badges.
 	 */
 	public function transform( SkinTemplate $skin, array &$links ): ?array {
 		// Be extra safe because it might be active on other skins with caching
-		if ( $skin->getSkinName() !== 'citizen' ) {
+		if ( $skin->getSkinName() !== 'citizen-tardis' ) {
 			return null;
 		}
 
@@ -179,7 +179,7 @@ final class NavigationMenuTransformer {
 
 	/**
 	 * Capture Echo's two notification badges (alert + notice) as merged data
-	 * for Citizen's own notifications dropdown (Notifications.mustache), then
+	 * for CitizenTardis's own notifications dropdown (Notifications.mustache), then
 	 * drop Echo's portlet so there is no duplicate control. The merged unread
 	 * count is returned to the caller, which exposes it as template data; the
 	 * dropdown renders a single bell that opens a panel showing both streams
@@ -218,7 +218,7 @@ final class NavigationMenuTransformer {
 			),
 		];
 
-		// Citizen renders its own notifications dropdown, so drop Echo's
+		// CitizenTardis renders its own notifications dropdown, so drop Echo's
 		// portlet badges to avoid a duplicate control in the header.
 		unset( $links['notifications'] );
 
@@ -305,8 +305,8 @@ final class NavigationMenuTransformer {
 		// If both visual edit and source edit buttons are present
 		if ( isset( $links['views']['ve-edit'] ) && isset( $links['views']['edit'] ) ) {
 			// Add a class so that we can make a merged button through CSS
-			MenuItemDecorator::appendClassToItem( $links['views']['ve-edit']['class'], [ 'citizen-ve-edit-merged' ] );
-			MenuItemDecorator::appendClassToItem( $links['views']['edit']['class'], [ 'citizen-ve-edit-merged' ] );
+			MenuItemDecorator::appendClassToItem( $links['views']['ve-edit']['class'], [ 'citizen-tardis-ve-edit-merged' ] );
+			MenuItemDecorator::appendClassToItem( $links['views']['edit']['class'], [ 'citizen-tardis-ve-edit-merged' ] );
 			// Use wikiText icon instead of edit icon for source edit
 			$iconMap['edit'] = 'wikiText';
 		}

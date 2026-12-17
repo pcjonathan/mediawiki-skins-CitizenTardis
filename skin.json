@@ -1,14 +1,15 @@
 {
-	"name": "Citizen",
-	"version": "3.25.2",
+	"name": "Citizen-Tardis",
+	"version": "0.1.0",
 	"author": [
-		"[https://www.mediawiki.org/wiki/User:Alistair3149 Alistair3149]",
-		"[https://www.mediawiki.org/wiki/User:Octfx Octfx]",
+		"[https://github.com/alistair3149 Alistair3149]",
+		"[https://github.com/octfx Octfx]",
+		"PCJonathan (Tardis Wiki fork)",
 		"..."
 	],
-	"url": "https://www.mediawiki.org/wiki/Skin:Citizen",
-	"descriptionmsg": "citizen-skin-desc",
-	"namemsg": "skinname-citizen",
+	"url": "https://github.com/pcjonathan/mediawiki-skins-CitizenTardis",
+	"descriptionmsg": "citizen-tardis-skin-desc",
+	"namemsg": "skinname-citizen-tardis",
 	"license-name": "GPL-3.0-or-later",
 	"type": "skin",
 	"requires": {
@@ -17,18 +18,18 @@
 	"attributes": {
 		"DarkMode": {
 			"Disabled": [
-				"citizen"
+				"citizen-tardis"
 			]
 		},
 		"VisualEditor": {
 			"IconSkins": [
-				"citizen"
+				"citizen-tardis"
 			]
 		}
 	},
 	"ValidSkinNames": {
-		"citizen": {
-			"class": "MediaWiki\\Skins\\Citizen\\SkinCitizen",
+		"citizen-tardis": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\SkinCitizenTardis",
 			"services": [
 				"UserFactory",
 				"GenderCache",
@@ -46,7 +47,7 @@
 			],
 			"args": [
 				{
-					"name": "citizen",
+					"name": "citizen-tardis",
 					"responsive": true,
 					"supportsMwHeading": true,
 					"templateSectionLinks": "SectionLinks",
@@ -70,33 +71,34 @@
 						"footer-icons"
 					],
 					"scripts": [
-						"skins.citizen.scripts"
+						"skins.citizen-tardis.scripts"
 					],
 					"styles": [
-						"skins.citizen.styles",
-						"skins.citizen.codex.styles",
-						"skins.citizen.icons"
+						"skins.citizen-tardis.styles",
+						"skins.citizen-tardis.wiki",
+						"skins.citizen-tardis.codex.styles",
+						"skins.citizen-tardis.icons"
 					],
 					"messages": [
-						"citizen-actions-more-toggle",
-						"citizen-drawer-toggle",
-						"citizen-jumptocontent",
-						"citizen-jumptotop",
-						"citizen-languages-toggle",
-						"citizen-notifications-label",
-						"citizen-notifications-title",
-						"citizen-notifications-empty",
-						"citizen-notifications-error",
-						"citizen-notifications-retry",
-						"citizen-notifications-see-all",
-						"citizen-notifications-preferences",
-						"citizen-page-aside-label",
-						"citizen-preferences-load-error",
-						"citizen-preferences-load-retry",
-						"citizen-preferences-toggle",
-						"citizen-search-toggle",
-						"citizen-search-toggle-shortcut",
-						"citizen-usermenu-toggle",
+						"citizen-tardis-actions-more-toggle",
+						"citizen-tardis-drawer-toggle",
+						"citizen-tardis-jumptocontent",
+						"citizen-tardis-jumptotop",
+						"citizen-tardis-languages-toggle",
+						"citizen-tardis-notifications-label",
+						"citizen-tardis-notifications-title",
+						"citizen-tardis-notifications-empty",
+						"citizen-tardis-notifications-error",
+						"citizen-tardis-notifications-retry",
+						"citizen-tardis-notifications-see-all",
+						"citizen-tardis-notifications-preferences",
+						"citizen-tardis-page-aside-label",
+						"citizen-tardis-preferences-load-error",
+						"citizen-tardis-preferences-load-retry",
+						"citizen-tardis-preferences-toggle",
+						"citizen-tardis-search-toggle",
+						"citizen-tardis-search-toggle-shortcut",
+						"citizen-tardis-usermenu-toggle",
 						"randompage",
 						"search",
 						"sitetitle",
@@ -108,23 +110,23 @@
 		}
 	},
 	"SkinLessImportPaths": {
-		"citizen": "resources/mediawiki.less"
+		"citizen-tardis": "resources/mediawiki.less"
 	},
 	"MessagesDirs": {
-		"Citizen": [
+		"CitizenTardis": [
 			"i18n"
 		]
 	},
 	"AutoloadNamespaces": {
-		"MediaWiki\\Skins\\Citizen\\": "includes/"
+		"MediaWiki\\Skins\\CitizenTardis\\": "includes/"
 	},
 	"TestAutoloadNamespaces": {
-		"MediaWiki\\Skins\\Citizen\\": "includes/",
-		"MediaWiki\\Skins\\Citizen\\Tests\\": "tests/phpunit/"
+		"MediaWiki\\Skins\\CitizenTardis\\": "includes/",
+		"MediaWiki\\Skins\\CitizenTardis\\Tests\\": "tests/phpunit/"
 	},
 	"APIModules": {
-		"appmanifest": {
-			"class": "MediaWiki\\Skins\\Citizen\\Api\\ApiWebappManifest",
+		"citizen-tardis-appmanifest": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\Api\\ApiWebappManifest",
 			"services": [
 				"ContentLanguage",
 				"HttpRequestFactory",
@@ -134,30 +136,46 @@
 		}
 	},
 	"HookHandlers": {
-		"SkinHooks": {
-			"class": "MediaWiki\\Skins\\Citizen\\Hooks\\SkinHooks"
+		"CitizenTardisSkinHooks": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\SkinHooks"
+		},
+		"CitizenTardisSiteStyles": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\SiteStylesHooks"
+		},
+		"CitizenTardisSections": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\SectionHooks",
+			"services": [ "MainConfig" ]
+		},
+		"CitizenTardisTrending": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\TrendingHooks",
+			"services": [ "MainWANObjectCache", "LinkRenderer" ]
 		}
 	},
 	"Hooks": {
-		"BeforePageDisplay": "SkinHooks",
-		"OutputPageAfterGetHeadLinksArray": "SkinHooks",
-		"SidebarBeforeOutput": "SkinHooks",
-		"SkinBuildSidebar": "SkinHooks",
-		"SkinPageReadyConfig": "SkinHooks"
+		"BeforePageDisplay": "CitizenTardisSkinHooks",
+		"OutputPageAfterGetHeadLinksArray": "CitizenTardisSkinHooks",
+		"SidebarBeforeOutput": "CitizenTardisSkinHooks",
+		"SkinBuildSidebar": "CitizenTardisSkinHooks",
+		"SkinPageReadyConfig": "CitizenTardisSkinHooks",
+		"ResourceLoaderSiteStylesModulePages": "CitizenTardisSiteStyles",
+		"OutputPageBeforeHTML": "CitizenTardisTrending",
+		"ParserOptionsRegister": "CitizenTardisSections",
+		"ArticleParserOptions": "CitizenTardisSections",
+		"ParserAfterTidy": "CitizenTardisSections"
 	},
 	"ResourceModules": {
-		"skins.citizen.tokens": {
+		"skins.citizen-tardis.tokens": {
 			"styles": [
-				"resources/skins.citizen.tokens/tokens.less"
+				"resources/skins.citizen-tardis.tokens/tokens.less"
 			]
 		},
-		"skins.citizen.tokens.new": {
+		"skins.citizen-tardis.tokens.new": {
 			"styles": [
-				"resources/skins.citizen.tokens.new/tokens.less"
+				"resources/skins.citizen-tardis.tokens.new/tokens.less"
 			]
 		},
-		"skins.citizen.styles": {
-			"class": "MediaWiki\\Skins\\Citizen\\ResourceLoader\\CompatSkinModule",
+		"skins.citizen-tardis.styles": {
+			"class": "MediaWiki\\Skins\\CitizenTardis\\ResourceLoader\\CompatSkinModule",
 			"features": {
 				"normalize": true,
 				"content-links": false,
@@ -167,71 +185,75 @@
 				"toc": false
 			},
 			"styles": [
-				"resources/skins.citizen.styles/skin.less"
+				"resources/skins.citizen-tardis.styles/skin.less"
 			]
 		},
-		"skins.citizen.codex.styles": {
+		"skins.citizen-tardis.codex.styles": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexStyleOnly": true,
 			"codexComponents": [
 				"CdxButton"
 			],
 			"styles": [
-				"resources/skins.citizen.codex.styles/CdxButton.less",
-				"resources/skins.citizen.codex.styles/CdxCheckbox.less",
-				"resources/skins.citizen.codex.styles/CdxMessage.less"
+				"resources/skins.citizen-tardis.codex.styles/CdxButton.less",
+				"resources/skins.citizen-tardis.codex.styles/CdxCheckbox.less",
+				"resources/skins.citizen-tardis.codex.styles/CdxMessage.less"
 			]
 		},
-		"skins.citizen.styles.fonts.cjk": {
+		"skins.citizen-tardis.styles.fonts.cjk": {
 			"styles": [
-				"resources/skins.citizen.styles.fonts.cjk/index.less"
+				"resources/skins.citizen-tardis.styles.fonts.cjk/index.less"
 			]
 		},
-		"skins.citizen.styles.fonts.ar": {
+		"skins.citizen-tardis.styles.fonts.ar": {
 			"styles": [
-				"resources/skins.citizen.styles.fonts.ar/index.less"
+				"resources/skins.citizen-tardis.styles.fonts.ar/index.less"
 			]
 		},
-		"skins.citizen.scripts": {
+		"skins.citizen-tardis.scripts": {
 			"packageFiles": [
-				"resources/skins.citizen.scripts/skin.js",
+				"resources/skins.citizen-tardis.scripts/skin.js",
 				{
-					"name": "resources/skins.citizen.scripts/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.scripts/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisResourceLoaderConfig"
 				},
-				"resources/skins.citizen.scripts/commandPalette.js",
-				"resources/skins.citizen.scripts/contentEnhancements.js",
-				"resources/skins.citizen.scripts/deferUntilFrame.js",
-				"resources/skins.citizen.scripts/dropdown.js",
-				"resources/skins.citizen.scripts/goLanding.js",
-				"resources/skins.citizen.scripts/notifications.js",
-				"resources/skins.citizen.scripts/intentPrefetch.js",
-				"resources/skins.citizen.scripts/keyboardLayout.js",
-				"resources/skins.citizen.scripts/lastModified.js",
-				"resources/skins.citizen.scripts/overflowElements/index.js",
-				"resources/skins.citizen.scripts/overflowElements/wrapper.js",
-				"resources/skins.citizen.scripts/overflowElements/float.js",
-				"resources/skins.citizen.scripts/overflowElements/state.js",
-				"resources/skins.citizen.scripts/overflowElements/stickyRows.js",
-				"resources/skins.citizen.scripts/performance.js",
-				"resources/skins.citizen.scripts/pageTools.js",
-				"resources/skins.citizen.scripts/pageAside.js",
-				"resources/skins.citizen.scripts/preferences.js",
-				"resources/skins.citizen.scripts/scrollObserver.js",
-				"resources/skins.citizen.scripts/search.js",
-				"resources/skins.citizen.scripts/sections.js",
-				"resources/skins.citizen.scripts/serviceWorker.js",
-				"resources/skins.citizen.scripts/setupObservers.js",
-				"resources/skins.citizen.scripts/share.js",
-				"resources/skins.citizen.scripts/triggerNativeShare.js",
-				"resources/skins.citizen.scripts/speculationRules.js",
-				"resources/skins.citizen.scripts/stickyHeader.js",
-				"resources/skins.citizen.scripts/vueBatch.js"
+				"resources/skins.citizen-tardis.scripts/commandPalette.js",
+				"resources/skins.citizen-tardis.scripts/contentEnhancements.js",
+				"resources/skins.citizen-tardis.scripts/videoLightbox.js",
+				"resources/skins.citizen-tardis.scripts/legacyGadgets.js",
+				"resources/skins.citizen-tardis.scripts/deferUntilFrame.js",
+				"resources/skins.citizen-tardis.scripts/dropdown.js",
+				"resources/skins.citizen-tardis.scripts/goLanding.js",
+				"resources/skins.citizen-tardis.scripts/notifications.js",
+				"resources/skins.citizen-tardis.scripts/intentPrefetch.js",
+				"resources/skins.citizen-tardis.scripts/keyboardLayout.js",
+				"resources/skins.citizen-tardis.scripts/lastModified.js",
+				"resources/skins.citizen-tardis.scripts/overflowElements/index.js",
+				"resources/skins.citizen-tardis.scripts/overflowElements/wrapper.js",
+				"resources/skins.citizen-tardis.scripts/overflowElements/float.js",
+				"resources/skins.citizen-tardis.scripts/overflowElements/state.js",
+				"resources/skins.citizen-tardis.scripts/overflowElements/stickyRows.js",
+				"resources/skins.citizen-tardis.scripts/performance.js",
+				"resources/skins.citizen-tardis.scripts/pageTools.js",
+				"resources/skins.citizen-tardis.scripts/pageAside.js",
+				"resources/skins.citizen-tardis.scripts/preferences.js",
+				"resources/skins.citizen-tardis.scripts/scrollObserver.js",
+				"resources/skins.citizen-tardis.scripts/search.js",
+				"resources/skins.citizen-tardis.scripts/sections.js",
+				"resources/skins.citizen-tardis.scripts/serviceWorker.js",
+				"resources/skins.citizen-tardis.scripts/setupObservers.js",
+				"resources/skins.citizen-tardis.scripts/share.js",
+				"resources/skins.citizen-tardis.scripts/triggerNativeShare.js",
+				"resources/skins.citizen-tardis.scripts/speculationRules.js",
+				"resources/skins.citizen-tardis.scripts/stickyHeader.js",
+				"resources/skins.citizen-tardis.scripts/vueBatch.js"
 			],
 			"messages": [
-				"citizen-command-palette-load-error",
-				"citizen-share",
-				"citizen-share-copied"
+				"citizen-tardis-command-palette-load-error",
+				"citizen-tardis-share",
+				"citizen-tardis-share-copied",
+				"citizen-tardis-video-lightbox-play",
+				"citizen-tardis-video-lightbox-close"
 			],
 			"dependencies": [
 				"mediawiki.storage",
@@ -239,37 +261,36 @@
 				"mediawiki.util"
 			]
 		},
-		"skins.citizen.toc": {
+		"skins.citizen-tardis.toc": {
 			"packageFiles": [
-				"resources/skins.citizen.toc/index.js",
-				"resources/skins.citizen.toc/sectionObserver.js",
-				"resources/skins.citizen.toc/sectionLabel.js",
-				"resources/skins.citizen.toc/tableOfContents.js",
-				"resources/skins.citizen.toc/tableOfContentsSections.js",
+				"resources/skins.citizen-tardis.toc/index.js",
+				"resources/skins.citizen-tardis.toc/sectionObserver.js",
+				"resources/skins.citizen-tardis.toc/sectionLabel.js",
+				"resources/skins.citizen-tardis.toc/tableOfContents.js",
+				"resources/skins.citizen-tardis.toc/tableOfContentsSections.js",
 				{
-					"name": "resources/skins.citizen.toc/tableOfContentsConfig.json",
+					"name": "resources/skins.citizen-tardis.toc/tableOfContentsConfig.json",
 					"config": [
-						"CitizenTableOfContentsCollapseAtCount"
+						"CitizenTardisTableOfContentsCollapseAtCount"
 					]
 				},
 				{
-					"name": "resources/skins.citizen.toc/templates/TableOfContents__list.mustache",
+					"name": "resources/skins.citizen-tardis.toc/templates/TableOfContents__list.mustache",
 					"file": "templates/TableOfContents__list.mustache",
 					"type": "text"
 				},
 				{
-					"name": "resources/skins.citizen.toc/templates/TableOfContents__line.mustache",
+					"name": "resources/skins.citizen-tardis.toc/templates/TableOfContents__line.mustache",
 					"file": "templates/TableOfContents__line.mustache",
 					"type": "text"
 				},
-				"resources/skins.citizen.scripts/deferUntilFrame.js"
+				"resources/skins.citizen-tardis.scripts/deferUntilFrame.js"
 			],
 			"dependencies": [
-				"mediawiki.api",
 				"mediawiki.util"
 			]
 		},
-		"skins.citizen.preferences": {
+		"skins.citizen-tardis.preferences": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxField",
@@ -279,19 +300,19 @@
 				"CdxToggleSwitch"
 			],
 			"packageFiles": [
-				"resources/skins.citizen.preferences/init.js",
-				"resources/skins.citizen.preferences/App.vue",
-				"resources/skins.citizen.preferences/RadioGroup.vue",
-				"resources/skins.citizen.preferences/SegmentedPicker.vue",
-				"resources/skins.citizen.preferences/ThemePicker.vue",
-				"resources/skins.citizen.preferences/themePreviewBaseline.js",
-				"resources/skins.citizen.preferences/useVisibility.js",
-				"resources/skins.citizen.preferences/defaultConfig.js",
-				"resources/skins.citizen.preferences/configRegistry.js",
-				"resources/skins.citizen.preferences/types.js",
-				"resources/skins.citizen.preferences/clientPrefs.polyfill.js",
+				"resources/skins.citizen-tardis.preferences/init.js",
+				"resources/skins.citizen-tardis.preferences/App.vue",
+				"resources/skins.citizen-tardis.preferences/RadioGroup.vue",
+				"resources/skins.citizen-tardis.preferences/SegmentedPicker.vue",
+				"resources/skins.citizen-tardis.preferences/ThemePicker.vue",
+				"resources/skins.citizen-tardis.preferences/themePreviewBaseline.js",
+				"resources/skins.citizen-tardis.preferences/useVisibility.js",
+				"resources/skins.citizen-tardis.preferences/defaultConfig.js",
+				"resources/skins.citizen-tardis.preferences/configRegistry.js",
+				"resources/skins.citizen-tardis.preferences/types.js",
+				"resources/skins.citizen-tardis.preferences/clientPrefs.polyfill.js",
 				{
-					"name": "resources/skins.citizen.preferences/icons.json",
+					"name": "resources/skins.citizen-tardis.preferences/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconBright",
@@ -300,49 +321,52 @@
 					]
 				},
 				{
-					"name": "resources/skins.citizen.preferences/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenPreferencesResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.preferences/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisPreferencesResourceLoaderConfig"
 				},
 				{
-					"name": "resources/skins.citizen.preferences/overrides.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenPreferencesOverrides"
+					"name": "resources/skins.citizen-tardis.preferences/overrides.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisPreferencesOverrides"
 				}
 			],
 			"messages": [
-				"citizen-feature-autohide-navigation-0-label",
-				"citizen-feature-autohide-navigation-1-label",
-				"citizen-feature-autohide-navigation-description",
-				"citizen-feature-autohide-navigation-name",
-				"citizen-feature-custom-font-size-name",
-				"citizen-feature-custom-font-size-small-label",
-				"citizen-feature-custom-font-size-standard-label",
-				"citizen-feature-custom-font-size-large-label",
-				"citizen-feature-custom-font-size-xlarge-label",
-				"citizen-feature-custom-width-full-label",
-				"citizen-feature-custom-width-name",
-				"citizen-feature-custom-width-standard-label",
-				"citizen-feature-custom-width-wide-label",
-				"citizen-feature-performance-mode-0-label",
-				"citizen-feature-performance-mode-1-label",
-				"citizen-feature-performance-mode-description",
-				"citizen-feature-performance-mode-name",
-				"citizen-feature-image-dimming-0-label",
-				"citizen-feature-image-dimming-1-label",
-				"citizen-feature-image-dimming-description",
-				"citizen-feature-image-dimming-name",
-				"citizen-feature-pure-black-0-label",
-				"citizen-feature-pure-black-1-label",
-				"citizen-feature-pure-black-description",
-				"citizen-feature-pure-black-name",
-				"citizen-preferences-font-size-sample",
-				"citizen-preferences-section-appearance",
-				"citizen-preferences-section-behavior",
-				"citizen-theme-black-label",
-				"citizen-theme-day-label",
-				"citizen-theme-name",
-				"citizen-theme-name-v4",
-				"citizen-theme-night-label",
-				"citizen-theme-os-label",
+				"citizen-tardis-feature-autohide-navigation-0-label",
+				"citizen-tardis-feature-autohide-navigation-1-label",
+				"citizen-tardis-feature-autohide-navigation-description",
+				"citizen-tardis-feature-autohide-navigation-name",
+				"citizen-tardis-feature-custom-font-size-name",
+				"citizen-tardis-feature-custom-font-size-small-label",
+				"citizen-tardis-feature-custom-font-size-standard-label",
+				"citizen-tardis-feature-custom-font-size-large-label",
+				"citizen-tardis-feature-custom-font-size-xlarge-label",
+				"citizen-tardis-feature-custom-width-full-label",
+				"citizen-tardis-feature-custom-width-name",
+				"citizen-tardis-feature-custom-width-standard-label",
+				"citizen-tardis-feature-custom-width-wide-label",
+				"citizen-tardis-feature-performance-mode-0-label",
+				"citizen-tardis-feature-performance-mode-1-label",
+				"citizen-tardis-feature-performance-mode-description",
+				"citizen-tardis-feature-performance-mode-name",
+				"citizen-tardis-feature-roundels-0-label",
+				"citizen-tardis-feature-roundels-1-label",
+				"citizen-tardis-feature-roundels-name",
+				"citizen-tardis-feature-image-dimming-0-label",
+				"citizen-tardis-feature-image-dimming-1-label",
+				"citizen-tardis-feature-image-dimming-description",
+				"citizen-tardis-feature-image-dimming-name",
+				"citizen-tardis-feature-pure-black-0-label",
+				"citizen-tardis-feature-pure-black-1-label",
+				"citizen-tardis-feature-pure-black-description",
+				"citizen-tardis-feature-pure-black-name",
+				"citizen-tardis-preferences-font-size-sample",
+				"citizen-tardis-preferences-section-appearance",
+				"citizen-tardis-preferences-section-behavior",
+				"citizen-tardis-theme-black-label",
+				"citizen-tardis-theme-day-label",
+				"citizen-tardis-theme-name",
+				"citizen-tardis-theme-name-v4",
+				"citizen-tardis-theme-night-label",
+				"citizen-tardis-theme-os-label",
 				"preferences"
 			],
 			"dependencies": [
@@ -351,10 +375,10 @@
 				"vue"
 			],
 			"styles": [
-				"resources/skins.citizen.preferences/themePreview.less"
+				"resources/skins.citizen-tardis.preferences/themePreview.less"
 			]
 		},
-		"skins.citizen.share": {
+		"skins.citizen-tardis.share": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxButton",
@@ -362,13 +386,13 @@
 				"CdxTextInput"
 			],
 			"packageFiles": [
-				"resources/skins.citizen.share/init.js",
-				"resources/skins.citizen.share/composables/useUrlShortener.js",
-				"resources/skins.citizen.share/composables/useDialogResizeAnimation.js",
-				"resources/skins.citizen.share/iconStyle.js",
-				"resources/skins.citizen.share/App.vue",
+				"resources/skins.citizen-tardis.share/init.js",
+				"resources/skins.citizen-tardis.share/composables/useUrlShortener.js",
+				"resources/skins.citizen-tardis.share/composables/useDialogResizeAnimation.js",
+				"resources/skins.citizen-tardis.share/iconStyle.js",
+				"resources/skins.citizen-tardis.share/App.vue",
 				{
-					"name": "resources/skins.citizen.share/icons.json",
+					"name": "resources/skins.citizen-tardis.share/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconArrowPrevious",
@@ -379,35 +403,35 @@
 					]
 				},
 				{
-					"name": "resources/skins.citizen.share/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenShareResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.share/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisShareResourceLoaderConfig"
 				}
 			],
 			"messages": [
-				"citizen-share",
-				"citizen-share-copy-link",
-				"citizen-share-copied",
-				"citizen-share-copy-short-url",
-				"citizen-share-short-url-copied",
-				"citizen-share-short-url-error",
-				"citizen-share-show-qr",
-				"citizen-share-qr-title",
-				"citizen-share-qr-scan-hint",
-				"citizen-share-qr-error",
-				"citizen-share-qr-retry",
-				"citizen-share-back"
+				"citizen-tardis-share",
+				"citizen-tardis-share-copy-link",
+				"citizen-tardis-share-copied",
+				"citizen-tardis-share-copy-short-url",
+				"citizen-tardis-share-short-url-copied",
+				"citizen-tardis-share-short-url-error",
+				"citizen-tardis-share-show-qr",
+				"citizen-tardis-share-qr-title",
+				"citizen-tardis-share-qr-scan-hint",
+				"citizen-tardis-share-qr-error",
+				"citizen-tardis-share-qr-retry",
+				"citizen-tardis-share-back"
 			],
 			"dependencies": [
 				"mediawiki.util",
 				"vue"
 			]
 		},
-		"skins.citizen.serviceWorker": {
+		"skins.citizen-tardis.serviceWorker": {
 			"scripts": [
-				"resources/skins.citizen.serviceWorker/sw.js"
+				"resources/skins.citizen-tardis.serviceWorker/sw.js"
 			]
 		},
-		"skins.citizen.commandPalette": {
+		"skins.citizen-tardis.commandPalette": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxButton",
@@ -429,65 +453,65 @@
 				"vue"
 			],
 			"packageFiles": [
-				"resources/skins.citizen.commandPalette/init.js",
-				"resources/skins.citizen.commandPalette/types.js",
-				"resources/skins.citizen.commandPalette/composables/useActionNavigation.js",
-				"resources/skins.citizen.commandPalette/composables/useBodyHeightAnimation.js",
-				"resources/skins.citizen.commandPalette/composables/useGalleryColumnCount.js",
-				"resources/skins.citizen.commandPalette/composables/useListNavigation.js",
-				"resources/skins.citizen.commandPalette/composables/useGridNavigation.js",
-				"resources/skins.citizen.commandPalette/composables/useHelpInput.js",
-				"resources/skins.citizen.commandPalette/composables/useOperationLifecycle.js",
-				"resources/skins.citizen.commandPalette/composables/usePendingActivation.js",
-				"resources/skins.citizen.commandPalette/composables/useProviderOrchestration.js",
-				"resources/skins.citizen.commandPalette/composables/useKeyboardBindings.js",
-				"resources/skins.citizen.commandPalette/composables/useKeyboard.js",
-				"resources/skins.citizen.commandPalette/composables/useResultRouter.js",
-				"resources/skins.citizen.commandPalette/composables/useTokenizedInput.js",
-				"resources/skins.citizen.commandPalette/utils/fetch.js",
-				"resources/skins.citizen.commandPalette/utils/isAbortError.js",
-				"resources/skins.citizen.commandPalette/utils/providerActions.js",
-				"resources/skins.citizen.commandPalette/utils/modeHelpDetail.js",
-				"resources/skins.citizen.commandPalette/utils/appendQueryActions.js",
-				"resources/skins.citizen.commandPalette/utils/destinationKey.js",
-				"resources/skins.citizen.commandPalette/utils/parseWikiLink.js",
-				"resources/skins.citizen.commandPalette/utils/recentEntry.js",
-				"resources/skins.citizen.commandPalette/utils/formatTimestamp.js",
-				"resources/skins.citizen.commandPalette/utils/userActions.js",
-				"resources/skins.citizen.commandPalette/utils/fileMedia.js",
-				"resources/skins.citizen.commandPalette/utils/resolveSpecialPage.js",
-				"resources/skins.citizen.commandPalette/services/instantDiffs.js",
-				"resources/skins.citizen.commandPalette/services/recentItems.js",
-				"resources/skins.citizen.commandPalette/services/searchClient.js",
-				"resources/skins.citizen.commandPalette/services/paletteRegistry.js",
-				"resources/skins.citizen.commandPalette/services/defineMode.js",
-				"resources/skins.citizen.commandPalette/providers/createProvider.js",
-				"resources/skins.citizen.commandPalette/providers/PaletteCommandProvider.js",
-				"resources/skins.citizen.commandPalette/providers/RecentItemsProvider.js",
-				"resources/skins.citizen.commandPalette/providers/RelatedArticlesProvider.js",
-				"resources/skins.citizen.commandPalette/providers/SearchProvider.js",
-				"resources/skins.citizen.commandPalette/modes/namespace.js",
-				"resources/skins.citizen.commandPalette/modes/action.js",
-				"resources/skins.citizen.commandPalette/modes/user.js",
-				"resources/skins.citizen.commandPalette/modes/category.js",
-				"resources/skins.citizen.commandPalette/modes/help.js",
-				"resources/skins.citizen.commandPalette/modes/history.js",
-				"resources/skins.citizen.commandPalette/modes/file.js",
-				"resources/skins.citizen.commandPalette/components/App.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteEmptyState.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteFooter.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteHeader.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteKeyboardHints.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteList.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteListItem.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteGallery.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteDetailPanel.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteListItemActions.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteListItemContent.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteGalleryItem.vue",
-				"resources/skins.citizen.commandPalette/components/CommandPaletteImage.vue",
+				"resources/skins.citizen-tardis.commandPalette/init.js",
+				"resources/skins.citizen-tardis.commandPalette/types.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useActionNavigation.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useBodyHeightAnimation.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useGalleryColumnCount.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useListNavigation.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useGridNavigation.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useHelpInput.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useOperationLifecycle.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/usePendingActivation.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useProviderOrchestration.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useKeyboardBindings.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useKeyboard.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useResultRouter.js",
+				"resources/skins.citizen-tardis.commandPalette/composables/useTokenizedInput.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/fetch.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/isAbortError.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/providerActions.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/modeHelpDetail.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/appendQueryActions.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/destinationKey.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/parseWikiLink.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/recentEntry.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/formatTimestamp.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/userActions.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/fileMedia.js",
+				"resources/skins.citizen-tardis.commandPalette/utils/resolveSpecialPage.js",
+				"resources/skins.citizen-tardis.commandPalette/services/instantDiffs.js",
+				"resources/skins.citizen-tardis.commandPalette/services/recentItems.js",
+				"resources/skins.citizen-tardis.commandPalette/services/searchClient.js",
+				"resources/skins.citizen-tardis.commandPalette/services/paletteRegistry.js",
+				"resources/skins.citizen-tardis.commandPalette/services/defineMode.js",
+				"resources/skins.citizen-tardis.commandPalette/providers/createProvider.js",
+				"resources/skins.citizen-tardis.commandPalette/providers/PaletteCommandProvider.js",
+				"resources/skins.citizen-tardis.commandPalette/providers/RecentItemsProvider.js",
+				"resources/skins.citizen-tardis.commandPalette/providers/RelatedArticlesProvider.js",
+				"resources/skins.citizen-tardis.commandPalette/providers/SearchProvider.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/namespace.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/action.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/user.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/category.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/help.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/history.js",
+				"resources/skins.citizen-tardis.commandPalette/modes/file.js",
+				"resources/skins.citizen-tardis.commandPalette/components/App.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteEmptyState.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteFooter.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteHeader.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteKeyboardHints.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteList.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteListItem.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteGallery.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteDetailPanel.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteListItemActions.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteListItemContent.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteGalleryItem.vue",
+				"resources/skins.citizen-tardis.commandPalette/components/CommandPaletteImage.vue",
 				{
-					"name": "resources/skins.citizen.commandPalette/icons.json",
+					"name": "resources/skins.citizen-tardis.commandPalette/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconArrowPrevious",
@@ -518,96 +542,96 @@
 					]
 				},
 				{
-					"name": "resources/skins.citizen.commandPalette/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenCommandPaletteResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.commandPalette/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisCommandPaletteResourceLoaderConfig"
 				},
 				{
-					"name": "resources/skins.citizen.commandPalette/specialPages.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenCommandPaletteSpecialPages"
+					"name": "resources/skins.citizen-tardis.commandPalette/specialPages.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisCommandPaletteSpecialPages"
 				},
-				"resources/skins.citizen.scripts/keyboardLayout.js",
-				"resources/skins.citizen.scripts/goLanding.js"
+				"resources/skins.citizen-tardis.scripts/keyboardLayout.js",
+				"resources/skins.citizen-tardis.scripts/goLanding.js"
 			],
 			"messages": [
 				"action-edit",
-				"citizen-command-palette-action-view",
-				"citizen-command-palette-back",
-				"citizen-command-palette-dismiss",
-				"citizen-command-palette-label",
-				"citizen-command-palette-results",
-				"citizen-command-palette-command-action-description",
-				"citizen-command-palette-command-action-label",
-				"citizen-command-palette-command-category-description",
-				"citizen-command-palette-command-category-label",
-				"citizen-command-palette-command-file-description",
-				"citizen-command-palette-command-file-label",
-				"citizen-command-palette-command-help-description",
-				"citizen-command-palette-command-help-label",
-				"citizen-command-palette-command-history-description",
-				"citizen-command-palette-command-history-label",
-				"citizen-command-palette-command-ns-description",
-				"citizen-command-palette-command-ns-label",
-				"citizen-command-palette-command-user-description",
-				"citizen-command-palette-command-user-label",
-				"citizen-command-palette-detail-copy-action",
-				"citizen-command-palette-detail-copy-feedback",
-				"citizen-command-palette-heading-recent",
-				"citizen-command-palette-heading-related",
-				"citizen-command-palette-help-placeholder",
-				"citizen-command-palette-help-section-description",
-				"citizen-command-palette-help-section-triggers",
-				"citizen-command-palette-keyhint-actions",
-				"citizen-command-palette-keyhint-back",
-				"citizen-command-palette-keyhint-enter-go",
-				"citizen-command-palette-keyhint-enter-open",
-				"citizen-command-palette-keyhint-enter-search",
-				"citizen-command-palette-keyhint-enter-select",
-				"citizen-command-palette-keyhint-clear",
-				"citizen-command-palette-keyhint-close",
-				"citizen-command-palette-keyhint-edit-token",
-				"citizen-command-palette-keyhint-exit",
-				"citizen-command-palette-keyhint-exit-literal",
-				"citizen-command-palette-keyhint-navigate",
-				"citizen-command-palette-keyhint-return",
-				"citizen-command-palette-keyhint-select-token",
-				"citizen-command-palette-mode-action-description-help",
-				"citizen-command-palette-mode-action-placeholder",
-				"citizen-command-palette-mode-category-breadcrumb-root",
-				"citizen-command-palette-mode-category-description-help",
-				"citizen-command-palette-mode-category-empty-description",
-				"citizen-command-palette-mode-category-empty-title",
-				"citizen-command-palette-mode-category-noresults-description",
-				"citizen-command-palette-mode-category-noresults-title",
-				"citizen-command-palette-mode-category-placeholder",
-				"citizen-command-palette-mode-file-description-help",
-				"citizen-command-palette-mode-file-detail-license",
-				"citizen-command-palette-mode-file-detail-size",
-				"citizen-command-palette-mode-file-detail-uploaded",
-				"citizen-command-palette-mode-file-empty-description",
-				"citizen-command-palette-mode-file-empty-title",
-				"citizen-command-palette-mode-file-noresults-description",
-				"citizen-command-palette-mode-file-noresults-title",
-				"citizen-command-palette-mode-file-placeholder",
-				"citizen-command-palette-mode-history-description-help",
-				"citizen-command-palette-mode-history-empty-description",
-				"citizen-command-palette-mode-history-empty-title",
-				"citizen-command-palette-mode-history-no-summary-text",
-				"citizen-command-palette-mode-history-noresults-description",
-				"citizen-command-palette-mode-history-noresults-title",
-				"citizen-command-palette-mode-history-placeholder",
-				"citizen-command-palette-mode-namespace-description-help",
-				"citizen-command-palette-mode-ns-placeholder",
-				"citizen-command-palette-mode-user-description-help",
-				"citizen-command-palette-mode-user-empty-description",
-				"citizen-command-palette-mode-user-empty-title",
-				"citizen-command-palette-mode-user-noresults-description",
-				"citizen-command-palette-mode-user-noresults-title",
-				"citizen-command-palette-mode-user-placeholder",
-				"citizen-command-palette-queryaction-fulltext-search-description",
-				"citizen-command-palette-queryaction-go-description",
-				"citizen-command-palette-queryaction-page-edit-description",
-				"citizen-search-empty-desc",
-				"citizen-search-noresults-title",
+				"citizen-tardis-command-palette-action-view",
+				"citizen-tardis-command-palette-back",
+				"citizen-tardis-command-palette-dismiss",
+				"citizen-tardis-command-palette-label",
+				"citizen-tardis-command-palette-results",
+				"citizen-tardis-command-palette-command-action-description",
+				"citizen-tardis-command-palette-command-action-label",
+				"citizen-tardis-command-palette-command-category-description",
+				"citizen-tardis-command-palette-command-category-label",
+				"citizen-tardis-command-palette-command-file-description",
+				"citizen-tardis-command-palette-command-file-label",
+				"citizen-tardis-command-palette-command-help-description",
+				"citizen-tardis-command-palette-command-help-label",
+				"citizen-tardis-command-palette-command-history-description",
+				"citizen-tardis-command-palette-command-history-label",
+				"citizen-tardis-command-palette-command-ns-description",
+				"citizen-tardis-command-palette-command-ns-label",
+				"citizen-tardis-command-palette-command-user-description",
+				"citizen-tardis-command-palette-command-user-label",
+				"citizen-tardis-command-palette-detail-copy-action",
+				"citizen-tardis-command-palette-detail-copy-feedback",
+				"citizen-tardis-command-palette-heading-recent",
+				"citizen-tardis-command-palette-heading-related",
+				"citizen-tardis-command-palette-help-placeholder",
+				"citizen-tardis-command-palette-help-section-description",
+				"citizen-tardis-command-palette-help-section-triggers",
+				"citizen-tardis-command-palette-keyhint-actions",
+				"citizen-tardis-command-palette-keyhint-back",
+				"citizen-tardis-command-palette-keyhint-enter-go",
+				"citizen-tardis-command-palette-keyhint-enter-open",
+				"citizen-tardis-command-palette-keyhint-enter-search",
+				"citizen-tardis-command-palette-keyhint-enter-select",
+				"citizen-tardis-command-palette-keyhint-clear",
+				"citizen-tardis-command-palette-keyhint-close",
+				"citizen-tardis-command-palette-keyhint-edit-token",
+				"citizen-tardis-command-palette-keyhint-exit",
+				"citizen-tardis-command-palette-keyhint-exit-literal",
+				"citizen-tardis-command-palette-keyhint-navigate",
+				"citizen-tardis-command-palette-keyhint-return",
+				"citizen-tardis-command-palette-keyhint-select-token",
+				"citizen-tardis-command-palette-mode-action-description-help",
+				"citizen-tardis-command-palette-mode-action-placeholder",
+				"citizen-tardis-command-palette-mode-category-breadcrumb-root",
+				"citizen-tardis-command-palette-mode-category-description-help",
+				"citizen-tardis-command-palette-mode-category-empty-description",
+				"citizen-tardis-command-palette-mode-category-empty-title",
+				"citizen-tardis-command-palette-mode-category-noresults-description",
+				"citizen-tardis-command-palette-mode-category-noresults-title",
+				"citizen-tardis-command-palette-mode-category-placeholder",
+				"citizen-tardis-command-palette-mode-file-description-help",
+				"citizen-tardis-command-palette-mode-file-detail-license",
+				"citizen-tardis-command-palette-mode-file-detail-size",
+				"citizen-tardis-command-palette-mode-file-detail-uploaded",
+				"citizen-tardis-command-palette-mode-file-empty-description",
+				"citizen-tardis-command-palette-mode-file-empty-title",
+				"citizen-tardis-command-palette-mode-file-noresults-description",
+				"citizen-tardis-command-palette-mode-file-noresults-title",
+				"citizen-tardis-command-palette-mode-file-placeholder",
+				"citizen-tardis-command-palette-mode-history-description-help",
+				"citizen-tardis-command-palette-mode-history-empty-description",
+				"citizen-tardis-command-palette-mode-history-empty-title",
+				"citizen-tardis-command-palette-mode-history-no-summary-text",
+				"citizen-tardis-command-palette-mode-history-noresults-description",
+				"citizen-tardis-command-palette-mode-history-noresults-title",
+				"citizen-tardis-command-palette-mode-history-placeholder",
+				"citizen-tardis-command-palette-mode-namespace-description-help",
+				"citizen-tardis-command-palette-mode-ns-placeholder",
+				"citizen-tardis-command-palette-mode-user-description-help",
+				"citizen-tardis-command-palette-mode-user-empty-description",
+				"citizen-tardis-command-palette-mode-user-empty-title",
+				"citizen-tardis-command-palette-mode-user-noresults-description",
+				"citizen-tardis-command-palette-mode-user-noresults-title",
+				"citizen-tardis-command-palette-mode-user-placeholder",
+				"citizen-tardis-command-palette-queryaction-fulltext-search-description",
+				"citizen-tardis-command-palette-queryaction-go-description",
+				"citizen-tardis-command-palette-queryaction-page-edit-description",
+				"citizen-tardis-search-empty-desc",
+				"citizen-tardis-search-noresults-title",
 				"contributions",
 				"edit",
 				"search-nonefound",
@@ -615,18 +639,18 @@
 				"talk"
 			]
 		},
-		"skins.citizen.commandPalette.bucket": {
+		"skins.citizen-tardis.commandPalette.bucket": {
 			"packageFiles": [
-				"resources/skins.citizen.commandPalette.bucket/init.js",
-				"resources/skins.citizen.commandPalette.bucket/apiClient.js",
-				"resources/skins.citizen.commandPalette.bucket/catalog.js",
-				"resources/skins.citizen.commandPalette.bucket/luaQuery.js",
+				"resources/skins.citizen-tardis.commandPalette.bucket/init.js",
+				"resources/skins.citizen-tardis.commandPalette.bucket/apiClient.js",
+				"resources/skins.citizen-tardis.commandPalette.bucket/catalog.js",
+				"resources/skins.citizen-tardis.commandPalette.bucket/luaQuery.js",
 				{
-					"name": "resources/skins.citizen.commandPalette.bucket/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenCommandPaletteResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.commandPalette.bucket/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisCommandPaletteResourceLoaderConfig"
 				},
 				{
-					"name": "resources/skins.citizen.commandPalette.bucket/icons.json",
+					"name": "resources/skins.citizen-tardis.commandPalette.bucket/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconArticle",
@@ -640,45 +664,45 @@
 				}
 			],
 			"messages": [
-				"citizen-command-palette-action-view",
-				"citizen-command-palette-command-bucket-description",
-				"citizen-command-palette-command-bucket-label",
-				"citizen-command-palette-mode-bucket-action-browse",
-				"citizen-command-palette-mode-bucket-action-data",
-				"citizen-command-palette-mode-bucket-breadcrumb-root",
-				"citizen-command-palette-mode-bucket-copy-query-done",
-				"citizen-command-palette-mode-bucket-copy-query-label",
-				"citizen-command-palette-mode-bucket-description-help",
-				"citizen-command-palette-mode-bucket-empty-description",
-				"citizen-command-palette-mode-bucket-empty-title",
-				"citizen-command-palette-mode-bucket-field-count",
-				"citizen-command-palette-mode-bucket-field-detail-indexed",
-				"citizen-command-palette-mode-bucket-field-detail-repeated",
-				"citizen-command-palette-mode-bucket-field-detail-type",
-				"citizen-command-palette-mode-bucket-field-type-repeated",
-				"citizen-command-palette-mode-bucket-filter-comparison",
-				"citizen-command-palette-mode-bucket-noresults-description",
-				"citizen-command-palette-mode-bucket-noresults-title",
-				"citizen-command-palette-mode-bucket-placeholder",
-				"citizen-command-palette-mode-bucket-row-count",
-				"citizen-command-palette-mode-bucket-value-count-partial",
-				"citizen-command-palette-mode-bucket-value-sample-description",
-				"citizen-command-palette-mode-bucket-value-sample-label",
+				"citizen-tardis-command-palette-action-view",
+				"citizen-tardis-command-palette-command-bucket-description",
+				"citizen-tardis-command-palette-command-bucket-label",
+				"citizen-tardis-command-palette-mode-bucket-action-browse",
+				"citizen-tardis-command-palette-mode-bucket-action-data",
+				"citizen-tardis-command-palette-mode-bucket-breadcrumb-root",
+				"citizen-tardis-command-palette-mode-bucket-copy-query-done",
+				"citizen-tardis-command-palette-mode-bucket-copy-query-label",
+				"citizen-tardis-command-palette-mode-bucket-description-help",
+				"citizen-tardis-command-palette-mode-bucket-empty-description",
+				"citizen-tardis-command-palette-mode-bucket-empty-title",
+				"citizen-tardis-command-palette-mode-bucket-field-count",
+				"citizen-tardis-command-palette-mode-bucket-field-detail-indexed",
+				"citizen-tardis-command-palette-mode-bucket-field-detail-repeated",
+				"citizen-tardis-command-palette-mode-bucket-field-detail-type",
+				"citizen-tardis-command-palette-mode-bucket-field-type-repeated",
+				"citizen-tardis-command-palette-mode-bucket-filter-comparison",
+				"citizen-tardis-command-palette-mode-bucket-noresults-description",
+				"citizen-tardis-command-palette-mode-bucket-noresults-title",
+				"citizen-tardis-command-palette-mode-bucket-placeholder",
+				"citizen-tardis-command-palette-mode-bucket-row-count",
+				"citizen-tardis-command-palette-mode-bucket-value-count-partial",
+				"citizen-tardis-command-palette-mode-bucket-value-sample-description",
+				"citizen-tardis-command-palette-mode-bucket-value-sample-label",
 				"edit",
 				"htmlform-no",
 				"htmlform-yes"
 			]
 		},
-		"skins.citizen.commandPalette.smw": {
+		"skins.citizen-tardis.commandPalette.smw": {
 			"packageFiles": [
-				"resources/skins.citizen.commandPalette.smw/init.js",
-				"resources/skins.citizen.commandPalette.smw/queryParser.js",
+				"resources/skins.citizen-tardis.commandPalette.smw/init.js",
+				"resources/skins.citizen-tardis.commandPalette.smw/queryParser.js",
 				{
-					"name": "resources/skins.citizen.commandPalette.smw/config.json",
-					"callback": "MediaWiki\\Skins\\Citizen\\Hooks\\ResourceLoaderHooks::getCitizenCommandPaletteResourceLoaderConfig"
+					"name": "resources/skins.citizen-tardis.commandPalette.smw/config.json",
+					"callback": "MediaWiki\\Skins\\CitizenTardis\\Hooks\\ResourceLoaderHooks::getCitizenTardisCommandPaletteResourceLoaderConfig"
 				},
 				{
-					"name": "resources/skins.citizen.commandPalette.smw/icons.json",
+					"name": "resources/skins.citizen-tardis.commandPalette.smw/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconAdd",
@@ -690,27 +714,27 @@
 				}
 			],
 			"messages": [
-				"citizen-command-palette-command-smw-description",
-				"citizen-command-palette-command-smw-label",
-				"citizen-command-palette-mode-smw-description-help",
-				"citizen-command-palette-mode-smw-empty-description",
-				"citizen-command-palette-mode-smw-empty-title",
-				"citizen-command-palette-mode-smw-malformed-description",
-				"citizen-command-palette-mode-smw-malformed-title",
-				"citizen-command-palette-mode-smw-nocategories-description",
-				"citizen-command-palette-mode-smw-nocategories-title",
-				"citizen-command-palette-mode-smw-noprintouts-description",
-				"citizen-command-palette-mode-smw-noprintouts-title",
-				"citizen-command-palette-mode-smw-noproperties-description",
-				"citizen-command-palette-mode-smw-noproperties-title",
-				"citizen-command-palette-mode-smw-noresults-description",
-				"citizen-command-palette-mode-smw-noresults-title",
-				"citizen-command-palette-mode-smw-novalues-description",
-				"citizen-command-palette-mode-smw-novalues-title",
-				"citizen-command-palette-mode-smw-placeholder"
+				"citizen-tardis-command-palette-command-smw-description",
+				"citizen-tardis-command-palette-command-smw-label",
+				"citizen-tardis-command-palette-mode-smw-description-help",
+				"citizen-tardis-command-palette-mode-smw-empty-description",
+				"citizen-tardis-command-palette-mode-smw-empty-title",
+				"citizen-tardis-command-palette-mode-smw-malformed-description",
+				"citizen-tardis-command-palette-mode-smw-malformed-title",
+				"citizen-tardis-command-palette-mode-smw-nocategories-description",
+				"citizen-tardis-command-palette-mode-smw-nocategories-title",
+				"citizen-tardis-command-palette-mode-smw-noprintouts-description",
+				"citizen-tardis-command-palette-mode-smw-noprintouts-title",
+				"citizen-tardis-command-palette-mode-smw-noproperties-description",
+				"citizen-tardis-command-palette-mode-smw-noproperties-title",
+				"citizen-tardis-command-palette-mode-smw-noresults-description",
+				"citizen-tardis-command-palette-mode-smw-noresults-title",
+				"citizen-tardis-command-palette-mode-smw-novalues-description",
+				"citizen-tardis-command-palette-mode-smw-novalues-title",
+				"citizen-tardis-command-palette-mode-smw-placeholder"
 			]
 		},
-		"skins.citizen.notifications": {
+		"skins.citizen-tardis.notifications": {
 			"class": "MediaWiki\\ResourceLoader\\CodexModule",
 			"codexComponents": [
 				"CdxButton",
@@ -725,9 +749,9 @@
 				"vue"
 			],
 			"packageFiles": [
-				"resources/skins.citizen.notifications/index.js",
+				"resources/skins.citizen-tardis.notifications/index.js",
 				{
-					"name": "resources/skins.citizen.notifications/icons.json",
+					"name": "resources/skins.citizen-tardis.notifications/icons.json",
 					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
 					"callbackParam": [
 						"cdxIconCheckAll",
@@ -738,33 +762,33 @@
 						"cdxIconSettings"
 					]
 				},
-				"resources/skins.citizen.notifications/sources/echo.js",
-				"resources/skins.citizen.notifications/relativeTime.js",
-				"resources/skins.citizen.notifications/components/App.vue",
-				"resources/skins.citizen.notifications/components/NotificationList.vue",
-				"resources/skins.citizen.notifications/components/NotificationItem.vue",
-				"resources/skins.citizen.notifications/components/WikiList.vue",
-				"resources/skins.citizen.notifications/components/PanelFooter.vue"
+				"resources/skins.citizen-tardis.notifications/sources/echo.js",
+				"resources/skins.citizen-tardis.notifications/relativeTime.js",
+				"resources/skins.citizen-tardis.notifications/components/App.vue",
+				"resources/skins.citizen-tardis.notifications/components/NotificationList.vue",
+				"resources/skins.citizen-tardis.notifications/components/NotificationItem.vue",
+				"resources/skins.citizen-tardis.notifications/components/WikiList.vue",
+				"resources/skins.citizen-tardis.notifications/components/PanelFooter.vue"
 			],
 			"messages": [
-				"citizen-notifications-title",
-				"citizen-notifications-mark-all-read",
-				"citizen-notifications-clear-all",
-				"citizen-notifications-source-local",
-				"citizen-notifications-source-other",
-				"citizen-notifications-loading",
-				"citizen-notifications-wiki-open",
-				"citizen-notifications-wiki-unavailable",
-				"citizen-notifications-empty",
-				"citizen-notifications-error",
-				"citizen-notifications-retry",
-				"citizen-notifications-see-all",
-				"citizen-notifications-preferences"
+				"citizen-tardis-notifications-title",
+				"citizen-tardis-notifications-mark-all-read",
+				"citizen-tardis-notifications-clear-all",
+				"citizen-tardis-notifications-source-local",
+				"citizen-tardis-notifications-source-other",
+				"citizen-tardis-notifications-loading",
+				"citizen-tardis-notifications-wiki-open",
+				"citizen-tardis-notifications-wiki-unavailable",
+				"citizen-tardis-notifications-empty",
+				"citizen-tardis-notifications-error",
+				"citizen-tardis-notifications-retry",
+				"citizen-tardis-notifications-see-all",
+				"citizen-tardis-notifications-preferences"
 			]
 		},
-		"skins.citizen.icons": {
+		"skins.citizen-tardis.icons": {
 			"selectorWithoutVariant": ".mw-ui-icon-wikimedia-{name}:before",
-			"useDataURI": false,
+			"useDataURI": true,
 			"defaultColor": "#000",
 			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
 			"useMaskImage": true,
@@ -835,14 +859,26 @@
 				"watchlist",
 				"wikiText"
 			]
+		},
+		"skins.citizen-tardis.wiki": {
+			"styles": [
+				"resources/skins.citizen-tardis.wiki/fonts.css",
+				"resources/skins.citizen-tardis.wiki/subpage-tabs.css",
+				"resources/skins.citizen-tardis.wiki/mainpage.less",
+				"resources/skins.citizen-tardis.wiki/templates.css",
+				"resources/skins.citizen-tardis.wiki/roundels.css",
+				"resources/skins.citizen-tardis.wiki/sidebar.css",
+				"resources/skins.citizen-tardis.wiki/components.css",
+				"resources/skins.citizen-tardis.wiki/legacy-gadgets.css"
+			]
 		}
 	},
 	"ResourceFileModulePaths": {
 		"localBasePath": "",
-		"remoteSkinPath": "Citizen"
+		"remoteSkinPath": "Citizen-Tardis"
 	},
 	"ResourceModuleSkinStyles": {
-		"citizen": {
+		"citizen-tardis": {
 			"+ext.AccountInfo.special": "skinStyles/extensions/AccountInfo/ext.AccountInfo.special.less",
 			"+ext.advancedSearch.initialstyles": "skinStyles/extensions/AdvancedSearch/ext.advancedSearch.initialstyles.less",
 			"+ext.advancedSearch.styles": "skinStyles/extensions/AdvancedSearch/ext.advancedSearch.styles.less",
@@ -1080,24 +1116,24 @@
 			"+jquery.ui": "skinStyles/jquery/ui.less"
 		}
 	},
-	"config_prefix": "wgCitizen",
+	"config_prefix": "wgCitizenTardis",
 	"config": {
 		"ThemeDefault": {
 			"value": "auto",
-			"description": "Deprecated: set the skin-theme `default` in MediaWiki:Citizen-preferences.json instead; the JSON value wins when both are set. Default theme of the skin. Accepts 'auto', 'light', 'dark', or any theme value such as 'black' or a wiki-defined theme.",
-			"descriptionmsg": "citizen-config-themedefault",
+			"description": "Deprecated: set the skin-theme `default` in MediaWiki:CitizenTardis-preferences.json instead; the JSON value wins when both are set. Default theme of the skin. Accepts 'auto', 'light', 'dark', or any theme value such as 'black' or a wiki-defined theme.",
+			"descriptionmsg": "citizen-tardis-config-themedefault",
 			"public": true
 		},
 		"ThemeColor": {
 			"value": "#0d0e12",
 			"description": "The theme color defined in the meta tag",
-			"descriptionmsg": "citizen-config-themecolor",
+			"descriptionmsg": "citizen-tardis-config-themecolor",
 			"public": true
 		},
 		"EnableManifest": {
 			"value": true,
 			"description": "Enable or disable web app manifest",
-			"descriptionmsg": "citizen-config-enablemanifest",
+			"descriptionmsg": "citizen-tardis-config-enablemanifest",
 			"public": true
 		},
 		"ManifestOptions": {
@@ -1109,49 +1145,49 @@
 				"icons": []
 			},
 			"description": "Configuration for web app manifest",
-			"descriptionmsg": "citizen-config-manifestoptions",
+			"descriptionmsg": "citizen-tardis-config-manifestoptions",
 			"public": true
 		},
 		"ShowPageTools": {
 			"value": true,
 			"description": "Page tools visibility condition",
-			"descriptionmsg": "citizen-config-showpagetools",
+			"descriptionmsg": "citizen-tardis-config-showpagetools",
 			"public": true
 		},
 		"GlobalToolsPortlet": {
 			"value": "",
 			"description": "Name of the sidebar menu to move the site tools into",
-			"descriptionmsg": "citizen-config-globaltoolsportlet",
+			"descriptionmsg": "citizen-tardis-config-globaltoolsportlet",
 			"public": true
 		},
 		"EnableCollapsibleSections": {
 			"value": true,
 			"description": "Enables or disable collapsible sections on content pages",
-			"descriptionmsg": "citizen-config-enablecollapsiblesections",
+			"descriptionmsg": "citizen-tardis-config-enablecollapsiblesections",
 			"public": true
 		},
 		"EnableDrawerSiteStats": {
 			"value": true,
 			"description": "Enables the site statistics in drawer menu",
-			"descriptionmsg": "citizen-config-enabledrawersitestats",
+			"descriptionmsg": "citizen-tardis-config-enabledrawersitestats",
 			"public": true
 		},
 		"EnableCJKFonts": {
 			"value": false,
 			"description": "Enable included Noto Sans CJK for wikis that serves CJK languages",
-			"descriptionmsg": "citizen-config-enablecjkfonts",
+			"descriptionmsg": "citizen-tardis-config-enablecjkfonts",
 			"public": true
 		},
 		"EnableARFonts": {
 			"value": false,
 			"description": "Enable included Noto Naskh Arabic for wikis that serve Arabic",
-			"descriptionmsg": "citizen-config-enablearfonts",
+			"descriptionmsg": "citizen-tardis-config-enablearfonts",
 			"public": true
 		},
 		"EnablePreferences": {
 			"value": true,
 			"description": "Enables or disable preferences module",
-			"descriptionmsg": "citizen-config-enablepreferences",
+			"descriptionmsg": "citizen-tardis-config-enablepreferences",
 			"public": true
 		},
 		"OverflowInheritedClasses": {
@@ -1160,20 +1196,20 @@
 				"floatright"
 			],
 			"description": "Defines css classes inherited by overflow wrapper",
-			"descriptionmsg": "citizen-config-overflowinheritedclasses",
+			"descriptionmsg": "citizen-tardis-config-overflowinheritedclasses",
 			"public": true
 		},
 		"OverflowNowrapClasses": {
 			"value": [
 				"noresize",
-				"citizen-table-nowrap",
+				"citizen-tardis-table-nowrap",
 				"cargoDynamicTable",
 				"dataTable",
 				"smw-datatable",
 				"srf-datatable"
 			],
 			"description": "Defines css classes ignored by overflow wrapper",
-			"descriptionmsg": "citizen-config-overflownowrapclasses",
+			"descriptionmsg": "citizen-tardis-config-overflownowrapclasses",
 			"public": true
 		},
 		"TableOfContentsCollapseAtCount": {
@@ -1183,37 +1219,37 @@
 		"EnableShare": {
 			"value": true,
 			"description": "Enable or disable the share button",
-			"descriptionmsg": "citizen-config-enableshare",
+			"descriptionmsg": "citizen-tardis-config-enableshare",
 			"public": true
 		},
 		"ShareMode": {
 			"value": "auto",
-			"description": "Which share UI to present. 'auto' (default): try the browser's Web Share API first and fall back to Citizen's panel when unavailable. 'panel': always use Citizen's panel. 'native': always use the Web Share API, with a clipboard fallback on unsupported browsers.",
-			"descriptionmsg": "citizen-config-sharemode",
+			"description": "Which share UI to present. 'auto' (default): try the browser's Web Share API first and fall back to CitizenTardis's panel when unavailable. 'panel': always use CitizenTardis's panel. 'native': always use the Web Share API, with a clipboard fallback on unsupported browsers.",
+			"descriptionmsg": "citizen-tardis-config-sharemode",
 			"public": true
 		},
 		"HeaderPosition": {
 			"value": "left",
 			"description": "Position of the header on the desktop layout. Possible values: 'left', 'right', 'top' and 'bottom'",
-			"descriptionmsg": "citizen-config-headerposition",
+			"descriptionmsg": "citizen-tardis-config-headerposition",
 			"public": true
 		},
 		"HeaderPositionMobile": {
 			"value": "bottom",
 			"description": "Position of the header on the mobile and tablet layout (below the desktop breakpoint). Possible values: 'top' and 'bottom'",
-			"descriptionmsg": "citizen-config-headerpositionmobile",
+			"descriptionmsg": "citizen-tardis-config-headerpositionmobile",
 			"public": true
 		},
 		"Preview": {
 			"value": 0,
-			"description": "Version-scoped switch for the Citizen preview channel. Set to the upcoming major release number (currently 4) to preview it ahead of release — during this cycle that enables the new color token pipeline. 0 or any other value keeps the stable experience, so a stale setting never enrolls the wiki in a later cycle.",
-			"descriptionmsg": "citizen-config-preview",
+			"description": "Version-scoped switch for the CitizenTardis preview channel. Set to the upcoming major release number (currently 4) to preview it ahead of release — during this cycle that enables the new color token pipeline. 0 or any other value keeps the stable experience, so a stale setting never enrolls the wiki in a later cycle.",
+			"descriptionmsg": "citizen-tardis-config-preview",
 			"public": true
 		},
 		"Compat": {
 			"value": false,
-			"description": "Serve cache-compatibility styles so HTML cached by previous Citizen versions keeps rendering acceptably. Enable during a version upgrade, disable after caches have expired.",
-			"descriptionmsg": "citizen-config-compat",
+			"description": "Serve cache-compatibility styles so HTML cached by previous CitizenTardis versions keeps rendering acceptably. Enable during a version upgrade, disable after caches have expired.",
+			"descriptionmsg": "citizen-tardis-config-compat",
 			"public": true
 		}
 	},

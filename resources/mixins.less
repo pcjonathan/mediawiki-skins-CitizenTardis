@@ -1,11 +1,11 @@
 /*
- * Citizen - Mixins
+ * CitizenTardis - Mixins
  * https://starcitizen.tools
  */
 
 @import 'variables.less';
 
-.mixin-citizen-opaque-background( @surface: 1 ) {
+.mixin-citizen-tardis-opaque-background( @surface: 1 ) {
 	// Use color-mix on the public --color-surface-@{surface} token instead of
 	// reaching into legacy-only OKLCH derivation primitives. Works in both
 	// legacy and new color modes (both define --color-surface-N), and picks up
@@ -13,33 +13,33 @@
 	background-color: ~'color-mix( in oklch, var( --color-surface-@{surface} ) calc( var( --opacity-glass ) * 100% ), transparent )';
 }
 
-.mixin-citizen-frosted-glass( @surface: 1 ) {
-	.mixin-citizen-opaque-background( @surface );
+.mixin-citizen-tardis-frosted-glass( @surface: 1 ) {
+	.mixin-citizen-tardis-opaque-background( @surface );
 	-webkit-backdrop-filter: var( --backdrop-filter-frosted-glass );
 	backdrop-filter: var( --backdrop-filter-frosted-glass );
 }
 
 // Pick the closed-state direction for a card.
 // @direction: up | down | left | right (trigger sits on the OPPOSITE side).
-.mixin-citizen-card-expand( @direction ) {
-	--citizen-clip-closed: ~'var( --citizen-clip-expand-@{direction} )';
-	--citizen-translate-closed: ~'var( --citizen-translate-expand-@{direction} )';
+.mixin-citizen-tardis-card-expand( @direction ) {
+	--citizen-tardis-clip-closed: ~'var( --citizen-tardis-clip-expand-@{direction} )';
+	--citizen-tardis-translate-closed: ~'var( --citizen-tardis-translate-expand-@{direction} )';
 }
 
 // Header card popups
-.mixin-citizen-header-card( @position ) {
+.mixin-citizen-tardis-header-card( @position ) {
 	right: 0;
 	bottom: 100%;
 	left: 0;
 	max-height: var( --header-card-maxheight );
 
 	// Cards flip below the header when it sits at the top edge on
-	// mobile/tablet. citizen-header-position-mobile-top stays in the
+	// mobile/tablet. citizen-tardis-header-position-mobile-top stays in the
 	// markup at desktop widths too, but is inert there — desktop
-	// positioning is driven by the separate citizen-header-position-*
+	// positioning is driven by the separate citizen-tardis-header-position-*
 	// class (Dropdown.less/Drawer.less), so scope this to mobile only.
 	@media ( max-width: @max-width-breakpoint-tablet ) {
-		.citizen-header-position-mobile-top & {
+		.citizen-tardis-header-position-mobile-top & {
 			top: 100%;
 			bottom: unset;
 		}
@@ -73,28 +73,28 @@
 // Dynamic states of --header-offset-block-start, applied per consumer:
 // flipping an inherited custom property at the root or body recalcs the
 // whole document on every toggle. The default state inherits the root token.
-.mixin-citizen-header-offset-block-start() {
-	.citizen-sticky-header-visible & {
+.mixin-citizen-tardis-header-offset-block-start() {
+	.citizen-tardis-sticky-header-visible & {
 		--header-offset-block-start: ~'calc( var( --header-size-block-start ) + var( --height-sticky-header ) )';
 	}
 
 	@media ( max-width: @max-width-breakpoint-tablet ) {
-		.citizen-feature-autohide-navigation-clientpref-1 .citizen-scroll--down & {
+		.citizen-tardis-feature-autohide-navigation-clientpref-1 .citizen-tardis-scroll--down & {
 			// Escaped zero keeps the unit calc() consumers need (#1058)
 			--header-offset-block-start: ~'0px';
 		}
 	}
 }
 
-.mixin-citizen-sticky-header-element() {
-	.mixin-citizen-header-offset-block-start();
+.mixin-citizen-tardis-sticky-header-element() {
+	.mixin-citizen-tardis-header-offset-block-start();
 	top: var( --header-offset-block-start ) !important;
 	transition-timing-function: var( --transition-timing-function-ease );
 	transition-duration: var( --transition-duration-medium );
 	transition-property: top;
 }
 
-.mixin-citizen-sticky-header-background() {
+.mixin-citizen-tardis-sticky-header-background() {
 	&::before {
 		position: absolute;
 		top: 0;
@@ -111,11 +111,11 @@
 	}
 }
 
-.mixin-citizen-sticky-header(@bottomBorder: true, @zIndex: true) {
+.mixin-citizen-tardis-sticky-header(@bottomBorder: true, @zIndex: true) {
 	position: -webkit-sticky;
 	position: sticky;
-	.mixin-citizen-sticky-header-element;
-	.mixin-citizen-sticky-header-background;
+	.mixin-citizen-tardis-sticky-header-element;
+	.mixin-citizen-tardis-sticky-header-background;
 
 	& when (@bottomBorder ) {
 		box-shadow: 0 1px 0 0 var( --border-color-base );
@@ -127,7 +127,7 @@
 }
 
 // To hide objects, but keep them accessible for screen-readers
-.mixin-citizen-screen-reader-only() {
+.mixin-citizen-tardis-screen-reader-only() {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -137,7 +137,7 @@
 }
 
 // Button Styles
-.mixin-citizen-button-progressive() {
+.mixin-citizen-tardis-button-progressive() {
 	color: var( --color-inverted-primary ) !important;
 	background-color: var( --background-color-progressive );
 
@@ -150,7 +150,7 @@
 	}
 }
 
-.mixin-citizen-button-destructive() {
+.mixin-citizen-tardis-button-destructive() {
 	color: var( --color-inverted-fixed ) !important;
 	background-color: var( --background-color-destructive );
 
@@ -166,7 +166,7 @@
 // Codex's enabled quiet button treatment, for a control that sits next to one
 // without being a `.cdx-button` itself. The resting colour is restated per
 // state so it survives a widget library that colours its own `:hover`.
-.mixin-citizen-button-quiet() {
+.mixin-citizen-tardis-button-quiet() {
 	&,
 	&:visited,
 	&:hover,
@@ -186,7 +186,7 @@
 
 // This is used to override MW dark mode styles
 // if they have hardcoded value instead of CSS variable
-.mixin-citizen-css-theme-clientpref-all( @prop, @value ) {
+.mixin-citizen-tardis-css-theme-clientpref-all( @prop, @value ) {
 	@{prop}: @value;
 
 	@media screen {
@@ -219,7 +219,7 @@
 	filter: url( ';data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"><filter id="@{svg-filter-id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 @{r} 0 0 0 0 @{g} 0 0 0 0 @{b} 0 0 0 @{a} 0"/></filter></svg> #@{svg-filter-id}' );
 }
 
-.citizen-cdx-mixin-link-base-overrides() {
+.citizen-tardis-cdx-mixin-link-base-overrides() {
 	// We don't want to use color-progressive for link colors
 	color: var( --color-link );
 
@@ -243,7 +243,7 @@
 
 // Based on Codex 2.0 typography tokens from T363845
 // TODO: Revisit when T333890 is resolved
-.mixin-citizen-font-styles( @type ) {
+.mixin-citizen-tardis-font-styles( @type ) {
 	& when ( @type = 'heading-1' ) {
 		font-size: var( --font-size-xxx-large );
 		font-weight: var( --font-weight-semi-bold );
@@ -291,7 +291,7 @@
 }
 
 // Used to retrofit input element into Codex styles
-.mixin-citizen-cdx-input() {
+.mixin-citizen-tardis-cdx-input() {
 	min-height: @min-size-interactive-pointer;
 	padding: @spacing-25 @spacing-50;
 	font-size: @font-size-medium;
@@ -308,7 +308,7 @@
 	}
 }
 
-.mixin-citizen-mask-gradient(@direction, @color1, @color2, @color3: null, @color4: null) {
+.mixin-citizen-tardis-mask-gradient(@direction, @color1, @color2, @color3: null, @color4: null) {
 	& when (@color3 =null),
 	(@color4 =null) {
 		-webkit-mask-image: linear-gradient( @direction, @color1, @color2 );
@@ -330,7 +330,7 @@
 // its own /* @noflip */ so CSSJanus does not flip them for RTL wikis.
 // Callers own only the tablet media query. Only the literal keywords
 // `left`/`right` are accepted; any other value emits nothing.
-.mixin-citizen-float-declarations( @direction ) when ( @direction = right ) {
+.mixin-citizen-tardis-float-declarations( @direction ) when ( @direction = right ) {
 	/* @noflip */
 	float: right;
 	/* @noflip */
@@ -339,7 +339,7 @@
 	margin-left: var( --space-lg );
 }
 
-.mixin-citizen-float-declarations( @direction ) when ( @direction = left ) {
+.mixin-citizen-tardis-float-declarations( @direction ) when ( @direction = left ) {
 	/* @noflip */
 	float: left;
 	/* @noflip */

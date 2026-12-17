@@ -5,16 +5,16 @@
 			"Ceirios"
 		]
 	},
-	"citizen-prefs-talkpage": "[[mw:Skin_talk:Citizen|Sgwrs]]",
-	"citizen-languages-toggle": "Mwy o ieithoedd",
-	"citizen-actions-more-toggle": "Mwy o weithredoedd",
-	"citizen-sitestats-articles-label": "erthyglau",
-	"citizen-sitestats-images-label": "ffeiliau",
-	"citizen-sitestats-users-label": "defnyddwyr",
-	"citizen-sitestats-edits-label": "golygiadau",
-	"citizen-page-info-copyright": "Hawlfraint",
-	"citizen-page-info-credits": "Cydnabyddiaeth",
-	"citizen-share": "Rhannu'r dudalen hon",
-	"citizen-tagline-user-regdate": "Ymunodd $1",
-	"citizen-command-palette-mode-user-empty-title": "Chwilio defnyddwyr"
+	"citizen-tardis-prefs-talkpage": "[[mw:Skin_talk:Citizen|Sgwrs]]",
+	"citizen-tardis-languages-toggle": "Mwy o ieithoedd",
+	"citizen-tardis-actions-more-toggle": "Mwy o weithredoedd",
+	"citizen-tardis-sitestats-articles-label": "erthyglau",
+	"citizen-tardis-sitestats-images-label": "ffeiliau",
+	"citizen-tardis-sitestats-users-label": "defnyddwyr",
+	"citizen-tardis-sitestats-edits-label": "golygiadau",
+	"citizen-tardis-page-info-copyright": "Hawlfraint",
+	"citizen-tardis-page-info-credits": "Cydnabyddiaeth",
+	"citizen-tardis-share": "Rhannu'r dudalen hon",
+	"citizen-tardis-tagline-user-regdate": "Ymunodd $1",
+	"citizen-tardis-command-palette-mode-user-empty-title": "Chwilio defnyddwyr"
 }

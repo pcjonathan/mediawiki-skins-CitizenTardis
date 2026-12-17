@@ -1,7 +1,7 @@
 @import 'mediawiki.skin.variables.less';
 @import '../../../resources/mixins.less';
 
-.skin-citizen {
+.skin-citizen-tardis {
 	#mw-articlefeedbackv5 {
 		margin-block: var( --space-md ) 0;
 	}
@@ -10,7 +10,7 @@
 		&-bucket6-toggle-wrapper {
 			&-yes,
 			&-no {
-				.mixin-citizen-button-quiet();
+				.mixin-citizen-tardis-button-quiet();
 				position: relative;
 				display: flex;
 				align-items: center;
@@ -117,7 +117,7 @@
 			}
 
 			.feedback-text {
-				.mixin-citizen-cdx-input();
+				.mixin-citizen-tardis-cdx-input();
 				min-width: 100%;
 				min-height: calc( var( --line-height-medium ) * 3 );
 				background: var( --color-surface-0 );
@@ -209,7 +209,7 @@
 		}
 
 		&-arrow-back {
-			.mixin-citizen-button-quiet();
+			.mixin-citizen-tardis-button-quiet();
 			position: relative;
 			min-width: @min-size-interactive-pointer;
 			min-height: @min-size-interactive-pointer;

@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Api;
+namespace MediaWiki\Skins\CitizenTardis\Api;
 
 use Exception;
 use MediaWiki\Api\ApiBase;
@@ -87,7 +87,7 @@ class ApiWebappManifest extends ApiBase {
 	) {
 		parent::__construct( $main, $moduleName );
 		$this->config = $this->getConfig();
-		$this->options = $this->config->get( 'CitizenManifestOptions' );
+		$this->options = $this->config->get( 'CitizenTardisManifestOptions' );
 	}
 
 	/**
@@ -126,7 +126,7 @@ class ApiWebappManifest extends ApiBase {
 	 * Add a manifest member the config carries verbatim, when it has one
 	 *
 	 * All of these are optional in the manifest spec, so a config that says
-	 * nothing about one — including a $wgCitizenManifestOptions that replaces
+	 * nothing about one — including a $wgCitizenTardisManifestOptions that replaces
 	 * the whole array and leaves the key out — omits the member rather than
 	 * shipping it empty.
 	 */
@@ -186,7 +186,7 @@ class ApiWebappManifest extends ApiBase {
 
 		return $cache->getWithSetCallback(
 			$cache->makeKey(
-				'citizen-manifest-icons',
+				'citizen-tardis-manifest-icons',
 				self::ICON_CACHE_VERSION,
 				hash( 'sha256', serialize( $logos ) )
 			),
@@ -237,7 +237,7 @@ class ApiWebappManifest extends ApiBase {
 	 * @return array[]
 	 */
 	private function buildIcons( array $logos ): array {
-		$logger = LoggerFactory::getInstance( 'Citizen' );
+		$logger = LoggerFactory::getInstance( 'CitizenTardis' );
 
 		$icons = [];
 
@@ -306,8 +306,8 @@ class ApiWebappManifest extends ApiBase {
 	/**
 	 * Get shortcuts for manifest
 	 *
-	 * A config that declares no shortcuts at all gets Citizen's defaults, so
-	 * that a $wgCitizenManifestOptions written before the option existed keeps
+	 * A config that declares no shortcuts at all gets CitizenTardis's defaults, so
+	 * that a $wgCitizenTardisManifestOptions written before the option existed keeps
 	 * the shortcuts it used to get. An empty list ships none.
 	 */
 	private function getShortcuts(): array {
@@ -332,7 +332,7 @@ class ApiWebappManifest extends ApiBase {
 	}
 
 	/**
-	 * Citizen's own shortcuts, resolved against this wiki's article path
+	 * CitizenTardis's own shortcuts, resolved against this wiki's article path
 	 */
 	private function getDefaultShortcuts(): array {
 		return array_map( static function ( $specialPage ) {
@@ -369,7 +369,7 @@ class ApiWebappManifest extends ApiBase {
 	/**
 	 * Get screenshots for manifest
 	 *
-	 * Screenshots are images of the wiki itself, so Citizen has no default to
+	 * Screenshots are images of the wiki itself, so CitizenTardis has no default to
 	 * offer — a wiki that declares none ships the member empty, and execute()
 	 * leaves it out entirely.
 	 */

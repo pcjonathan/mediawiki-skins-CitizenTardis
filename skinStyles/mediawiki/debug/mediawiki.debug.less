@@ -1,5 +1,5 @@
 /*
- * Citizen
+ * CitizenTardis
  *
  * SkinStyles for MediaWiki core
  * Module: mediawiki.debug
@@ -152,17 +152,17 @@ a.mw-debug-panelabel:visited {
 // HACK: Move the bottom elements above the debug toolbar (#1146)
 // TODO: Clean this up when we implement an universal approach to bottom toolbar
 html:has( #mw-debug-toolbar ) {
-	.citizen-toc,
-	.citizen-page-actions {
+	.citizen-tardis-toc,
+	.citizen-tardis-page-actions {
 		@media ( max-width: @max-width-breakpoint-tablet ) {
 			margin-block-end: @height-debug-toolbar; // Height of the debug toolbar
 		}
 	}
 }
 
-.citizen-header-position-bottom:has( #mw-debug-toolbar ) {
-	.citizen-toc,
-	.citizen-page-actions {
+.citizen-tardis-header-position-bottom:has( #mw-debug-toolbar ) {
+	.citizen-tardis-toc,
+	.citizen-tardis-page-actions {
 		margin-block-end: @height-debug-toolbar; // Height of the debug toolbar
 	}
 }

@@ -1,0 +1,44 @@
+/*
+ * Colour fixes for templates that hard-code colours in inline styles.
+ * Inline styles can only be overridden with !important.
+ */
+
+/*
+ * Text set to white for the old dark infobox and archive headers is invisible on
+ * the light theme. It inherits the theme text colour instead; white text inside
+ * a box with its own inline background is left alone.
+ */
+.skin-citizen-tardis .mw-parser-output span[style*='color:white'] {
+	color: inherit !important;
+}
+
+.skin-citizen-tardis .mw-parser-output [style*='background'] span[style*='color:white'] {
+	color: white !important;
+}
+
+/*
+ * Signature and notice boxes drawn on the wiki's navy (#0E234E): the text takes
+ * the theme colour and the links the theme blue, both unreadable on navy.
+ */
+.skin-citizen-tardis .mw-parser-output [style*='#0E234E'] {
+	color: #fff;
+}
+
+.skin-citizen-tardis .mw-parser-output [style*='#0E234E'] a,
+.skin-citizen-tardis .mw-parser-output [style*='#0E234E'] a:visited {
+	color: #ffd36b;
+}
+
+/*
+ * Inline font declarations that name a web font this skin does not load and give
+ * no fallback (the history legend uses raleway) would drop to the browser's serif.
+ * They take the skin font instead.
+ */
+.skin-citizen-tardis [style*='font-family:raleway' i],
+.skin-citizen-tardis [style*='font-family: raleway' i],
+.skin-citizen-tardis [style*='font-family:oswald' i],
+.skin-citizen-tardis [style*='font-family: oswald' i],
+.skin-citizen-tardis [style*='font-family:anton' i],
+.skin-citizen-tardis [style*='font-family: anton' i] {
+	font-family: inherit !important;
+}

@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen;
+namespace MediaWiki\Skins\CitizenTardis;
 
 use MediaWiki\Content\TextContent;
 use MediaWiki\Revision\RevisionLookup;
@@ -13,7 +13,7 @@ use MediaWiki\Title\TitleFactory;
  * Reads and parses a JSON document stored on-wiki under the MediaWiki namespace.
  *
  * Shared by the share and preferences config providers, which each treat
- * a specific `MediaWiki:Citizen-*.json` page as their override source.
+ * a specific `MediaWiki:CitizenTardis-*.json` page as their override source.
  */
 class OnWikiJsonReader {
 
@@ -25,7 +25,7 @@ class OnWikiJsonReader {
 
 	/**
 	 * @param string $pageName Title text under the MediaWiki namespace
-	 *   (e.g. 'Citizen-share-services.json').
+	 *   (e.g. 'CitizenTardis-share-services.json').
 	 * @return ?array Parsed JSON if the page exists, contains text, and
 	 *   parses to an array. Null for any other case (missing page, no
 	 *   revision, non-text content, invalid JSON, scalar root).

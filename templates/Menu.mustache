@@ -1,6 +1,6 @@
 <nav
 	id="{{id}}"
-	class="citizen-menu{{#class}} {{.}}{{/class}}"
+	class="citizen-tardis-menu{{#class}} {{.}}{{/class}}"
 	{{! Named with aria-label rather than aria-labelledby pointing at the heading
 		below: the sticky header clones these menus and strips ids from the clone,
 		which would leave the copy with a dangling IDREF. }}
@@ -9,7 +9,7 @@
 	{{{html-userlangattributes}}}
 >
 	{{#label}}
-	<div class="citizen-menu__heading{{#label-class}} {{.}}{{/label-class}}">
+	<div class="citizen-tardis-menu__heading{{#label-class}} {{.}}{{/label-class}}">
 		{{.}}
 	</div>
 	{{/label}}

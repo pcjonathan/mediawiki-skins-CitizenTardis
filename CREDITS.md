@@ -1,5 +1,9 @@
 # Credits
 
+## Tardis Wiki fork
+
+* **PCJonathan** made the Tardis Wiki edits in this fork of *Citizen*.
+
 ## Direct contributors
 
 * **[Alistair3149](https://github.com/alistair3149)** authored *Citizen*.

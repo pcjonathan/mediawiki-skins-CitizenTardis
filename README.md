@@ -1,69 +1,39 @@
-<div align="center">
-👋
-<h1>Citizen</h1>
-<p>
+# Citizen-Tardis
 
-[![Contributors](https://img.shields.io/github/contributors/StarCitizenTools/mediawiki-skins-Citizen?style=flat-square&logo=github)](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/graphs/contributors)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square&logo=GNU)](https://www.gnu.org/licenses/gpl-3.0)
-[![MediaWiki: >=1.43.0](https://img.shields.io/badge/MediaWiki-%3E%3D1.43.0-%2336c?style=flat-square&logo=Wikipedia)](https://www.mediawiki.org)
-[![Translations](https://img.shields.io/badge/translations-translatewiki-%23013467?style=flat-square&logo=GoogleTranslate)](https://translatewiki.net/w/i.php?title=Special:Translate&group=mwgithub-star-citizen)
-</p>
-</div>
+A fork of [Citizen](https://github.com/StarCitizenTools/mediawiki-skins-Citizen), the responsive MediaWiki skin with automatic light and dark themes, used by Tardis Wiki.
 
-![Citizen skin screenshot](https://upload.wikimedia.org/wikipedia/commons/0/07/Screenshot-skin-citizen.png)
+Citizen is licensed under GPL-3.0-or-later, and so is this fork. See LICENSE for the licence text and CREDITS.md for the upstream contributors.
 
-<h3 align="center">
-  Citizen is a beautiful, usable, responsive <a href="https://www.mediawiki.org">MediaWiki</a> skin that makes <a href="https://www.mediawiki.org/wiki/Manual:Extensions">extensions</a> part of the cohesive experience.
-</h3>
-
-<p align="center">
-  <a href="https://starcitizen.tools">🚀&nbsp;Live&nbsp;demo</a>&nbsp;|
-  <a href="https://mwcitizen.skin/community/showcase/">✨&nbsp;Showcase</a>&nbsp;|
-  <a href="https://mwcitizen.skin">📚&nbsp;Documentation</a>
-</p>
-
-## Notable features
-
-- **Responsive layout**: Responsive and able to adapt to different screen sizes. 📱💻🖥️
-- **Command palette**: Quick access to everything. 🔍⚡️
-- **Light/dark mode**: Switch between light and dark mode. ☀️🌙
-- **Improved extension UI**: Adjust supported extensions to be more usable and cohesive. 🤝🔗
-- **Extensible preferences**: Let users personalize their experience, and let gadgets add their own options. 👀📃
-- **Collapsible sections**: Collapse and expand article sections. 📖📕
-- **Persistent ToC**: Access ToC anywhere in the article. 🔍📖
-- **Progressive Web App**: Give a more app-like experience when user add your wiki to their home screen. 📱
-
-## Installation
-
-1. [Download](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/archive/main.zip) and place the file(s) in a directory called `Citizen` in your `skins/` folder.
-2. Add the following code at the bottom of your LocalSettings.php:
-
-   ```php
-   wfLoadSkin( 'Citizen' );
-   ```
-
-3. **✔️Done** - Navigate to Special:Version on your wiki to verify that the skin is successfully installed.
-
-## Configurations
-
-Check out the [configuration documentation](https://mwcitizen.skin/config/) for more details.
+Repository: https://github.com/pcjonathan/mediawiki-skins-CitizenTardis
 
 ## Requirements
 
-- [MediaWiki](https://www.mediawiki.org) 1.43.0 or later
-- For the legacy versions, check the other release branches:
+MediaWiki 1.46 or later.
 
-Version | MediaWiki version
-:--- | :---
-[2.40.2](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v2.40.2) | 1.39.4 – 1.42.7
-[1.17.9](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/releases/tag/v1.17.9) | 1.35.2 – 1.39.3
+## Installation
 
-## Extensions
+Place this directory in `skins/Citizen-Tardis` and add the following to `LocalSettings.php`:
 
-Check out the [extensions documentation](https://mwcitizen.skin/config/extensions) for recommended extensions and supported extension styles.
+    wfLoadSkin( 'Citizen-Tardis' );
 
-## Contributors
+Options are the same as Citizen's, with the prefix `$wgCitizenTardis` instead of `$wgCitizen`, for example:
 
-<a href="https://github.com/StarCitizenTools/mediawiki-skins-citizen/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=StarCitizenTools/mediawiki-skins-citizen" alt="Citizen contributors" title="Citizen contributors" width="812px" />
-</a>
+    $wgCitizenTardisHeaderPositionMobile = 'top';
+
+## Site styles
+
+The skin does not load `MediaWiki:Common.css`. Site-wide overrides for this skin go in `MediaWiki:Citizen-tardis.css`.
+
+## Changes from Citizen
+
+The fork is kept small so that upstream changes are easy to bring in.
+
+* Renamed to Citizen-Tardis (skin key `citizen-tardis`, prefix `citizen-tardis-`), so it can run next to the stock Citizen skin and its on-wiki styles.
+* Colours: a darker, bluer dark theme and a pale blue light theme.
+* Main font: Nunito (SIL Open Font License, served from the skin; see `licenses/Nunito LICENSE`), with Citizen's Roboto Flex for scripts Nunito does not cover.
+* Small video embeds open in a lightbox (`videoLightbox.js`).
+* Optional "Roundels" background pattern, switched on or off in the preferences panel.
+* Main page, menu footer bar and other Tardis Wiki styling in `resources/skins.citizen-tardis.wiki/`.
+* "Image dimming" removed from the preferences panel.
+* A fix for the table of contents highlighting the wrong section.
+* `legacy-gadgets.css` and `legacyGadgets.js`: compatibility for older on-wiki gadgets. They are clearly marked and can be deleted when those gadgets are retired.

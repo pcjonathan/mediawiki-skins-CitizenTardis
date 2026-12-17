@@ -3,11 +3,11 @@
 	object data-page-associated-pages
 	object data-page-actions
 }}
-<div class="citizen-page-actions">
+<div class="citizen-tardis-page-actions">
 	{{#is-sharable}}{{>Share}}{{/is-sharable}}
 	{{#has-languages}}{{>PageTools__languages}}{{/has-languages}}
 	{{#is-visible}}
-	<div class="citizen-page-actions__tabs">
+	<div class="citizen-tardis-page-actions__tabs">
 		{{#data-portlets.data-views}}{{>Menu}}{{/data-portlets.data-views}}
 		{{#data-portlets.data-associated-pages}}{{>Menu}}{{/data-portlets.data-associated-pages}}
 	</div>

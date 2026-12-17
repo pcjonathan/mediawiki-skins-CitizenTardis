@@ -1,0 +1,55 @@
+/* Optional roundel backdrop: large embossed discs in staggered columns, like
+   the panels of a TARDIS wall. Rim and face gradients give the depth. */
+.citizen-tardis-feature-roundels-clientpref-1 body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: url( "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27280%27%20height=%27276%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27a%27%20x1=%270%27%20y1=%270%27%20x2=%271%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(255%2C255%2C255%2C.95)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(20%2C40%2C110%2C.32)%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27b%27%20x1=%271%27%20y1=%271%27%20x2=%270%27%20y2=%270%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(255%2C255%2C255%2C.95)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(20%2C40%2C110%2C.32)%27/%3E%3C/linearGradient%3E%3CradialGradient%20id=%27f%27%20cx=%27.35%27%20cy=%27.3%27%20r=%27.8%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(255%2C255%2C255%2C.35)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(20%2C40%2C110%2C.10)%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20fill=%27none%27%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3C/g%3E%3C/svg%3E" );
+	background-size: 280px 276px;
+	/* Light theme: the pale discs read much stronger on a light surface */
+	opacity: 0.18;
+}
+
+.skin-theme-clientpref-night.citizen-tardis-feature-roundels-clientpref-1 body::before,
+.skin-theme-clientpref-black.citizen-tardis-feature-roundels-clientpref-1 body::before {
+	opacity: 0.25;
+	background-image: url( "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27280%27%20height=%27276%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27a%27%20x1=%270%27%20y1=%270%27%20x2=%271%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.22)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.65)%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27b%27%20x1=%271%27%20y1=%271%27%20x2=%270%27%20y2=%270%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.22)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.65)%27/%3E%3C/linearGradient%3E%3CradialGradient%20id=%27f%27%20cx=%27.35%27%20cy=%27.3%27%20r=%27.8%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.07)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.30)%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20fill=%27none%27%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3C/g%3E%3C/svg%3E" );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	.skin-theme-clientpref-os.citizen-tardis-feature-roundels-clientpref-1 body::before {
+		opacity: 0.25;
+		background-image: url( "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27280%27%20height=%27276%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27a%27%20x1=%270%27%20y1=%270%27%20x2=%271%27%20y2=%271%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.22)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.65)%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%27b%27%20x1=%271%27%20y1=%271%27%20x2=%270%27%20y2=%270%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.22)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.65)%27/%3E%3C/linearGradient%3E%3CradialGradient%20id=%27f%27%20cx=%27.35%27%20cy=%27.3%27%20r=%27.8%27%3E%3Cstop%20offset=%270%27%20stop-color=%27rgba(150%2C180%2C255%2C.07)%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27rgba(0%2C0%2C10%2C.30)%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg%20fill=%27none%27%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%2769%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%2770%27%20cy=%27207%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%270%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27138%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2757%27%20stroke=%27url(%23a)%27%20stroke-width=%275%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2749%27%20stroke=%27url(%23b)%27%20stroke-width=%273%27/%3E%3Ccircle%20cx=%27210%27%20cy=%27276%27%20r=%2746%27%20fill=%27url(%23f)%27/%3E%3C/g%3E%3C/svg%3E" );
+	}
+}
+
+@media print {
+	.citizen-tardis-feature-roundels-clientpref-1 body::before {
+		display: none;
+	}
+}
+
+/* Light theme: the discs sit right under the text, which costs readability.
+   Back the reading areas (page header, article column, contents card) with a
+   mostly opaque surface; the roundels stay fully visible in the gutters and
+   show faintly through. */
+.skin-theme-clientpref-day.citizen-tardis-feature-roundels-clientpref-1 {
+	--citizen-tardis-roundel-backing: color-mix( in srgb, var( --color-surface-0 ) 85%, transparent );
+}
+
+@media ( prefers-color-scheme: light ) {
+	.skin-theme-clientpref-os.citizen-tardis-feature-roundels-clientpref-1 {
+		--citizen-tardis-roundel-backing: color-mix( in srgb, var( --color-surface-0 ) 85%, transparent );
+	}
+}
+
+.citizen-tardis-feature-roundels-clientpref-1 .citizen-tardis-page-header,
+.citizen-tardis-feature-roundels-clientpref-1 .citizen-tardis-body,
+.citizen-tardis-feature-roundels-clientpref-1 .citizen-tardis-page-aside__sticky,
+.citizen-tardis-feature-roundels-clientpref-1 .citizen-tardis-page-footer {
+	background-color: var( --citizen-tardis-roundel-backing, transparent );
+	border-radius: var( --border-radius-large, 12px );
+	box-shadow: 0 0 0 0.75rem var( --citizen-tardis-roundel-backing, transparent );
+}

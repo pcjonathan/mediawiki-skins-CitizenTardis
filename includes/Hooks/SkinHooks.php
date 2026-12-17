@@ -1,7 +1,7 @@
 <?php
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Hooks;
+namespace MediaWiki\Skins\CitizenTardis\Hooks;
 
 use MediaWiki\Hook\SidebarBeforeOutputHook;
 use MediaWiki\Hook\SkinBuildSidebarHook;
@@ -11,8 +11,8 @@ use MediaWiki\Output\Hook\OutputPageAfterGetHeadLinksArrayHook;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\Skin\SkinComponentUtils;
-use MediaWiki\Skins\Citizen\Menu\MenuItemDecorator;
-use MediaWiki\Skins\Citizen\PreviewChannel;
+use MediaWiki\Skins\CitizenTardis\Menu\MenuItemDecorator;
+use MediaWiki\Skins\CitizenTardis\PreviewChannel;
 use MediaWiki\Skins\Hook\SkinPageReadyConfigHook;
 use Skin;
 
@@ -43,18 +43,18 @@ class SkinHooks implements
 	 */
 	public function onBeforePageDisplay( $out, $skin ): void {
 		// It's better to exit before any additional check
-		if ( $skin->getSkinName() !== 'citizen' ) {
+		if ( $skin->getSkinName() !== 'citizen-tardis' ) {
 			return;
 		}
 
-		if ( $out->getConfig()->get( 'CitizenEnablePreferences' ) === true ) {
+		if ( $out->getConfig()->get( 'CitizenTardisEnablePreferences' ) === true ) {
 			self::$inlineScript ??= Html::inlineScript(
 				RL\ResourceLoader::filter(
 					'minify-js',
-					file_get_contents( __DIR__ . '/../../resources/skins.citizen.scripts/inline.js' )
+					file_get_contents( __DIR__ . '/../../resources/skins.citizen-tardis.scripts/inline.js' )
 				)
 			);
-			$out->addHeadItem( 'skin.citizen.inline', self::$inlineScript );
+			$out->addHeadItem( 'skin.citizen-tardis.inline', self::$inlineScript );
 		}
 
 		self::applyPreviewChannel( $out );
@@ -64,8 +64,8 @@ class SkinHooks implements
 	 * Resolve the preview channel for this request and apply it: pick
 	 * the color-token module and stamp the generation class.
 	 *
-	 * Priority: ?citizenpreview= URL param > citizenpreview cookie >
-	 * $wgCitizenPreview config. An explicit URL choice also writes a
+	 * Priority: ?citizentardispreview= URL param > citizentardispreview cookie >
+	 * $wgCitizenTardisPreview config. An explicit URL choice also writes a
 	 * 24-hour cookie, so a flip takes effect on subsequent requests —
 	 * exactly one token module ships per request.
 	 */
@@ -84,11 +84,11 @@ class SkinHooks implements
 		}
 
 		if ( PreviewChannel::isPreview( $urlVal, $cookieVal, $config ) ) {
-			$out->addModuleStyles( [ 'skins.citizen.tokens.new' ] );
+			$out->addModuleStyles( [ 'skins.citizen-tardis.tokens.new' ] );
 			$out->addHtmlClasses( [ PreviewChannel::HTML_CLASS ] );
 		} else {
-			// citizen-v4-remove — legacy pipeline, deleted at the 4.0 flip
-			$out->addModuleStyles( [ 'skins.citizen.tokens' ] );
+			// citizen-tardis-v4-remove — legacy pipeline, deleted at the 4.0 flip
+			$out->addModuleStyles( [ 'skins.citizen-tardis.tokens' ] );
 		}
 	}
 
@@ -99,7 +99,7 @@ class SkinHooks implements
 	 * @param OutputPage $out
 	 */
 	public function onOutputPageAfterGetHeadLinksArray( &$tags, $out ): void {
-		if ( $out->getSkin()->getSkinName() !== 'citizen' ) {
+		if ( $out->getSkin()->getSkinName() !== 'citizen-tardis' ) {
 			return;
 		}
 
@@ -131,7 +131,7 @@ class SkinHooks implements
 	 */
 	public function onSidebarBeforeOutput( $skin, &$sidebar ): void {
 		// Be extra safe because it might be active on other skins with caching
-		if ( $skin->getSkinName() !== 'citizen' ) {
+		if ( $skin->getSkinName() !== 'citizen-tardis' ) {
 			return;
 		}
 
@@ -174,7 +174,7 @@ class SkinHooks implements
 	 * menus that only one of them sees.
 	 */
 	private static function getSiteToolsMenuId( Skin $skin, array $bar ): string {
-		$customSiteToolsMenuId = (string)$skin->getConfig()->get( 'CitizenGlobalToolsPortlet' );
+		$customSiteToolsMenuId = (string)$skin->getConfig()->get( 'CitizenTardisGlobalToolsPortlet' );
 
 		if ( $customSiteToolsMenuId !== '' ) {
 			// remove initial p- for backward compatibility
@@ -202,7 +202,7 @@ class SkinHooks implements
 	 */
 	public function onSkinBuildSidebar( $skin, &$bar ): void {
 		// Be extra safe because it might be active on other skins with caching
-		if ( $skin->getSkinName() !== 'citizen' ) {
+		if ( $skin->getSkinName() !== 'citizen-tardis' ) {
 			return;
 		}
 
@@ -258,7 +258,7 @@ class SkinHooks implements
 	 */
 	public function onSkinPageReadyConfig( $context, array &$config ): void {
 		// It's better to exit before any additional check
-		if ( $context->getSkin() !== 'citizen' ) {
+		if ( $context->getSkin() !== 'citizen-tardis' ) {
 			return;
 		}
 

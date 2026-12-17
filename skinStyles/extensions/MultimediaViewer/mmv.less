@@ -1,5 +1,5 @@
 /*
- * Citizen
+ * CitizenTardis
  *
  * SkinStyles for Extension:MultimediaViewer
  * Module: mmv
@@ -23,7 +23,7 @@
 		transition-timing-function: var( --transition-timing-function-ease );
 		transition-duration: var( --transition-duration-medium );
 		transition-property: background-color, border-color, color;
-		.mixin-citizen-frosted-glass;
+		.mixin-citizen-tardis-frosted-glass;
 
 		&.mw-mmv-untruncated {
 			box-shadow: none;
@@ -232,9 +232,9 @@
 	color-scheme: dark;
 }
 
-// citizen-v4-remove — legacy tokens resolve to plain values at :root, so
+// citizen-tardis-v4-remove — legacy tokens resolve to plain values at :root, so
 // color-scheme cannot flip them. Pin dark values on these subtrees instead.
-:root:not( .citizen-v4 ) {
+:root:not( .citizen-tardis-v4 ) {
 	.mw-mmv-button,
 	.mw-mmv-post-image:not( .mw-mmv-untruncated ) {
 		--color-base: ~'hsl( var( --color-progressive-hsl__h ), 45%, 80% )';

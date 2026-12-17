@@ -2,10 +2,10 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Menu;
+namespace MediaWiki\Skins\CitizenTardis\Menu;
 
 /**
- * Decorates menu-item arrays with Citizen's icon markup and Codex button
+ * Decorates menu-item arrays with CitizenTardis's icon markup and Codex button
  * classes. Shared by the navigation pipeline and the sidebar hooks, which
  * decorate the same item shape from different MediaWiki entry points.
  *
@@ -46,7 +46,7 @@ final class MenuItemDecorator {
 	 */
 	public static function addButtonClassesToMenuItems( array &$links, string $menu ): void {
 		$buttonClasses = [
-			'citizen-cdx-button--size-large',
+			'citizen-tardis-cdx-button--size-large',
 			'cdx-button',
 			'cdx-button--fake-button',
 			'cdx-button--fake-button--enabled',
@@ -82,7 +82,7 @@ final class MenuItemDecorator {
 		// Avoid using mw-ui-icon in case its styles get loaded
 		// Sometimes extension includes the "wikimedia-" part in the icon key (e.g. ULS),
 		// so we apply both classes just to be safe
-		return '<span class="citizen-ui-icon mw-ui-icon-' . $icon . ' mw-ui-icon-wikimedia-' . $icon . '"></span>';
+		return '<span class="citizen-tardis-ui-icon mw-ui-icon-' . $icon . ' mw-ui-icon-wikimedia-' . $icon . '"></span>';
 	}
 
 	/**

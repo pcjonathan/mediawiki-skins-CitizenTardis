@@ -1,5 +1,5 @@
 /*
- * Citizen
+ * CitizenTardis
  *
  * SkinStyles for Extension:PortableInfobox
  * Module: ext.PortableInfobox.styles
@@ -13,13 +13,36 @@
 	--pi-border-color: var( --border-color-base );
 	--pi-secondary-background: var( --color-surface-3 );
 	--pi-margin: var( --space-md );
+	--pi-width: 20rem;
+}
+
+// The extension gives labels whatever is left of a 270px box after a 200px
+// value column, which breaks words in half. Labels get a fixed share instead.
+.portable-infobox .pi-data .pi-data-label {
+	flex: 0 0 7.5rem;
+	max-width: 40%;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: manual;
+}
+
+.portable-infobox .pi-data .pi-data-value {
+	flex: 1 1 0;
+	min-width: 0;
+	overflow-wrap: break-word;
+}
+
+@media screen and ( max-width: 720px ) {
+	.portable-infobox .pi-data .pi-data-label {
+		flex: 0 0 34%;
+	}
 }
 
 .pi-caption {
 	font-size: var( --font-size-small );
 	font-style: normal;
 	font-weight: var( --font-weight-medium );
-	// Align with Citizen caption styles
+	// Align with CitizenTardis caption styles
 	color: var( --color-subtle );
 }
 

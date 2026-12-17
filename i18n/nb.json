@@ -5,12 +5,12 @@
 			"Yupik"
 		]
 	},
-	"citizen-skin-desc": "Ei responsiv drakt utviklet for Star Citizen Wiki",
-	"citizen.css": "/* CSS her blir lastet for de som bruker drakta Citizen */",
-	"citizen.js": "/* Javascript i denne fila vil gjelde brukere av drakta Citizen */",
-	"citizen-drawer-toggle": "Vis/skjul meny",
-	"citizen-search-toggle": "Vis/skjul søk",
-	"citizen-footer-desc": "Rediger denne teksten i [[MediaWiki:Citizen-footer-desc/nb]]",
-	"citizen-footer-tagline": "Rediger denne teksten i [[MediaWiki:Citizen-footer-tagline/nb]]",
-	"citizen-feature-custom-font-size-name": "Tekst"
+	"citizen-tardis-skin-desc": "Ei responsiv drakt utviklet for Star Citizen Wiki",
+	"citizen-tardis.css": "/* CSS her blir lastet for de som bruker drakta Citizen-Tardis */",
+	"citizen-tardis.js": "/* Javascript i denne fila vil gjelde brukere av drakta Citizen-Tardis */",
+	"citizen-tardis-drawer-toggle": "Vis/skjul meny",
+	"citizen-tardis-search-toggle": "Vis/skjul søk",
+	"citizen-tardis-footer-desc": "Rediger denne teksten i [[MediaWiki:Citizen-tardis-footer-desc/nb]]",
+	"citizen-tardis-footer-tagline": "Rediger denne teksten i [[MediaWiki:Citizen-tardis-footer-tagline/nb]]",
+	"citizen-tardis-feature-custom-font-size-name": "Tekst"
 }

@@ -2,13 +2,13 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen;
+namespace MediaWiki\Skins\CitizenTardis;
 
 use MediaWiki\Config\Config;
 
 /**
  * Resolves whether a request runs the stable experience or the preview
- * of the next major Citizen release — the "preview channel".
+ * of the next major CitizenTardis release — the "preview channel".
  *
  * Value semantics are version-scoped: only TARGET_MAJOR activates the
  * preview. A stale value (an already-shipped major, or one whose cycle
@@ -26,26 +26,26 @@ final class PreviewChannel {
 	public const TARGET_MAJOR = 4;
 
 	/** URL query parameter and cookie name */
-	public const REQUEST_KEY = 'citizenpreview';
+	public const REQUEST_KEY = 'citizentardispreview';
 
 	/**
 	 * Generation class stamped on <html> in preview. Becomes
 	 * unconditional at the 4.0 flip, removed at 5.0, so site CSS
-	 * guarded with :root.citizen-v4 survives the flip.
+	 * guarded with :root.citizen-tardis-v4 survives the flip.
 	 */
-	public const HTML_CLASS = 'citizen-v4';
+	public const HTML_CLASS = 'citizen-tardis-v4';
 
 	/**
 	 * Resolve the channel for one request.
 	 *
-	 * Precedence: URL param > cookie > $wgCitizenPreview. At the
+	 * Precedence: URL param > cookie > $wgCitizenTardisPreview. At the
 	 * URL/cookie level '0' is an explicit opt-out and TARGET_MAJOR an
 	 * explicit opt-in; any other value (including absent) is inert and
-	 * falls through. $wgCitizenPreview is an opt-in-only signal — there
+	 * falls through. $wgCitizenTardisPreview is an opt-in-only signal — there
 	 * is no config-level opt-out; stable is simply the default.
 	 *
-	 * @param ?string $urlVal Raw ?citizenpreview= value, null if absent
-	 * @param ?string $cookieVal Raw citizenpreview cookie value, null if absent
+	 * @param ?string $urlVal Raw ?citizentardispreview= value, null if absent
+	 * @param ?string $cookieVal Raw citizentardispreview cookie value, null if absent
 	 * @param Config $config Skin config
 	 */
 	public static function isPreview( ?string $urlVal, ?string $cookieVal, Config $config ): bool {
@@ -54,7 +54,7 @@ final class PreviewChannel {
 			return $explicit;
 		}
 
-		return (int)$config->get( 'CitizenPreview' ) === self::TARGET_MAJOR;
+		return (int)$config->get( 'CitizenTardisPreview' ) === self::TARGET_MAJOR;
 	}
 
 	/**

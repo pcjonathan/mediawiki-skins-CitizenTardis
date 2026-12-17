@@ -1,0 +1,193 @@
+/*
+ * Primary buttons in the dark theme.
+ *
+ * The button blue is light enough on the dark background for links, but white
+ * text on it only reaches a contrast of about 4.0. Dark text on the same blue
+ * passes comfortably. Only solid (primary) buttons are touched; outline buttons
+ * keep their blue text on the dark surface. The two selectors for each rule
+ * cover an explicit dark theme and the automatic one that follows the device.
+ */
+:root.skin-theme-clientpref-night .oo-ui-buttonElement-framed.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive.oo-ui-widget-enabled > .oo-ui-buttonElement-button,
+:root.skin-theme-clientpref-night .oo-ui-buttonElement-framed.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive.oo-ui-widget-enabled > .oo-ui-buttonElement-button .oo-ui-labelElement-label,
+:root.skin-theme-clientpref-night .cdx-button.cdx-button--action-progressive.cdx-button--weight-primary:not( :disabled ) {
+	color: oklch( 14% 0.01 262.29 );
+}
+
+@media ( prefers-color-scheme: dark ) {
+	:root.skin-theme-clientpref-os .oo-ui-buttonElement-framed.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive.oo-ui-widget-enabled > .oo-ui-buttonElement-button,
+	:root.skin-theme-clientpref-os .oo-ui-buttonElement-framed.oo-ui-flaggedElement-primary.oo-ui-flaggedElement-progressive.oo-ui-widget-enabled > .oo-ui-buttonElement-button .oo-ui-labelElement-label,
+	:root.skin-theme-clientpref-os .cdx-button.cdx-button--action-progressive.cdx-button--weight-primary:not( :disabled ) {
+		color: oklch( 14% 0.01 262.29 );
+	}
+}
+
+/* Footer: the licence and SMW badges are left out; the licence text stays */
+.skin-citizen-tardis #footer-icons {
+	display: none;
+}
+
+/* Left rail: same surface as the menu panels */
+.skin-citizen-tardis .mw-header {
+	background-color: var( --color-surface-1 );
+}
+
+/* Rail logo: a TARDIS icon (the wordmark lives on the main page) */
+.skin-citizen-tardis .citizen-tardis-header__logo .mw-logo-icon {
+	display: none;
+}
+
+.skin-citizen-tardis .citizen-tardis-header__logo .mw-logo::before {
+	content: '';
+	display: block;
+	width: 1.75rem;
+	height: 1.75rem;
+	background-color: var( --color-progressive );
+	mask: url( "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M11 1h2v2h-2zM7 3h10l1 2H6zM7 5.5h10V8H7zM6 8.5h12V22H6zM5 22.5h14V24H5zM7.5 10h3v3h-3zM13.5 10h3v3h-3zM7.5 14.5h3v6.5h-3zM13.5 14.5h3v6.5h-3z%27/%3E%3C/svg%3E" ) center / contain no-repeat;
+	transition: opacity var( --transition-duration-base, 0.2s );
+}
+
+.skin-citizen-tardis .citizen-tardis-header__logo .mw-logo:hover::before {
+	opacity: 0;
+}
+
+/* MobileFrontend footer toggles are pointless on this skin */
+.skin-citizen-tardis #footer-places-mobileview,
+.skin-citizen-tardis #footer-places-desktop-toggle {
+	display: none;
+}
+
+/* The licence and ownership notice lives in the site footer; hide the copy under the article */
+.skin-citizen-tardis .citizen-tardis-page-footer .page-info__item:has( #footer-info-copyright ) {
+	display: none;
+}
+
+.skin-citizen-tardis .citizen-tardis-footer__copyright {
+	font-size: var( --font-size-xs );
+	color: var( --color-subtle );
+}
+
+.skin-citizen-tardis .citizen-tardis-footer__copyright > div {
+	margin-block-start: 0.25rem;
+}
+
+/* Editors: a backing surface so the text area is not see-through over the roundels */
+.skin-citizen-tardis .wikiEditor-ui-view,
+.skin-citizen-tardis .wikiEditor-ui .cm-editor,
+.skin-citizen-tardis .wikiEditor-ui .CodeMirror,
+.skin-citizen-tardis #wpTextbox1,
+.skin-citizen-tardis .ve-ui-surface,
+.skin-citizen-tardis .editOptions {
+	background-color: var( --color-surface-0 );
+}
+
+/* Video lightbox (videoLightbox.js): small embeds open their video in a large dialog */
+.citizen-tardis-video-lightbox {
+	width: min( 64rem, 92vw );
+	max-width: none;
+	padding: 0;
+	overflow: hidden;
+	color: var( --color-base );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+	box-shadow: var( --box-shadow-large );
+}
+
+.citizen-tardis-video-lightbox::backdrop {
+	background: rgba( 0, 0, 0, 0.75 );
+}
+
+.citizen-tardis-video-lightbox__header {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0.5rem 0.5rem 1rem;
+}
+
+.citizen-tardis-video-lightbox__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	color: var( --color-emphasized );
+	font-weight: var( --font-weight-semi-bold );
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.citizen-tardis-video-lightbox__close {
+	flex: 0 0 auto;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	color: var( --color-base );
+	font-size: 1.5rem;
+	line-height: 1;
+	background: transparent;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+.citizen-tardis-video-lightbox__close:hover {
+	background: var( --color-surface-3 );
+}
+
+.citizen-tardis-video-lightbox__stage {
+	position: relative;
+	aspect-ratio: var( --citizen-tardis-video-ratio, 1.7778 );
+	max-height: 80vh;
+	background: #000;
+}
+
+.citizen-tardis-video-lightbox__stage iframe,
+.citizen-tardis-video-lightbox__thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+}
+
+.citizen-tardis-video-lightbox__thumb {
+	opacity: 0.5;
+}
+
+.citizen-tardis-video-lightbox__consent {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 1rem;
+	color: #fff;
+	text-align: center;
+}
+
+.citizen-tardis-video-lightbox__notice a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.citizen-tardis-video-lightbox__play {
+	padding: 0.6rem 1.4rem;
+	color: var( --color-inverted-primary, #fff );
+	font-size: 1rem;
+	font-weight: var( --font-weight-semi-bold );
+	background: var( --color-progressive );
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+/* Small embeds get a pointer cue that they open larger */
+.skin-citizen-tardis .portable-infobox .embedvideo .embedvideo-loader {
+	cursor: zoom-in;
+}
+
+/* Image lightbox (MultimediaViewer): over the photo the "More details" button has no
+   fill by design, but the skin's inverted text colour is dark, so it vanished on black */
+.skin-citizen-tardis .mw-mmv-post-image:not( .mw-mmv-untruncated ) .mw-mmv-stripe-button.mw-mmv-description-page-button.cdx-button {
+	color: #fff;
+}

@@ -1,0 +1,64 @@
+/*
+ * Subpage tab strip (Template:Subpage tabs).
+ *
+ * The template emits a fixed 20% width on every tab, a no-wrap row, a white
+ * background and z-index 99999, so long labels overlap on narrow screens and
+ * the strip ignores the dark theme. The strip is rebuilt here as wrapping
+ * pills that follow the theme. The inline width on each tab can only be
+ * overridden with !important.
+ */
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-main {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	width: auto;
+	margin: 0 0 1rem;
+	padding: 0;
+	position: static;
+	z-index: auto;
+	clear: none;
+	border-radius: 0;
+	background: transparent;
+	text-align: start;
+	white-space: normal;
+	font-family: inherit;
+}
+
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-tab {
+	flex: 0 1 auto;
+	width: auto !important;
+	min-width: 0;
+	padding: 0;
+	border-radius: 999px;
+}
+
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-tab a {
+	display: block;
+	padding: 0.35em 0.9em;
+	border: 1px solid var(--border-color-base);
+	border-radius: 999px;
+	background: var(--color-surface-1);
+	color: var(--color-base);
+	font-size: var(--font-size-small);
+	line-height: 1.4;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-tab a:hover {
+	border-color: var(--color-progressive);
+	background: var(--color-surface-2);
+	color: var(--color-emphasized);
+}
+
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-tab a:focus-visible {
+	outline: 2px solid var(--color-progressive);
+	outline-offset: 2px;
+}
+
+.skin-citizen-tardis .mw-parser-output .subpage-tabs-tab a.mw-selflink {
+	border-color: var(--color-progressive);
+	background: var(--color-surface-3);
+	color: var(--color-emphasized);
+	font-weight: 700;
+}

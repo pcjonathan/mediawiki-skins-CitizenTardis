@@ -1,21 +1,21 @@
 <li id="toc-{{anchor}}"
-	class="citizen-toc-list-item citizen-toc-level-{{toclevel}}">
-	<a class="citizen-toc-link citizen-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#{{linkAnchor}}">
-		<div class="citizen-toc-content">
-			<div class="citizen-toc-text">
-				<span class="citizen-toc-numb">{{number}}</span>
-				<span class="citizen-toc-heading">{{{line}}}</span>
+	class="citizen-tardis-toc-list-item citizen-tardis-toc-level-{{toclevel}}">
+	<a class="citizen-tardis-toc-link citizen-tardis-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" href="#{{linkAnchor}}">
+		<div class="citizen-tardis-toc-content">
+			<div class="citizen-tardis-toc-text">
+				<span class="citizen-tardis-toc-numb">{{number}}</span>
+				<span class="citizen-tardis-toc-heading">{{{line}}}</span>
 			</div>
-			{{#html-summary}}<div class="citizen-toc-summary">{{{.}}}</div>{{/html-summary}}
+			{{#html-summary}}<div class="citizen-tardis-toc-summary">{{{.}}}</div>{{/html-summary}}
 		</div>
 	</a>
 	{{#is-top-level-section}}{{#is-parent-section}}
-		<button aria-controls="toc-{{anchor}}-sublist" class="citizen-toc-toggle cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-medium">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-collapse"></span>
-			<span>{{{citizen-button-label}}}</span>
+		<button aria-controls="toc-{{anchor}}-sublist" class="citizen-tardis-toc-toggle cdx-button cdx-button--weight-quiet cdx-button--icon-only cdx-button--size-medium">
+			<span class="citizen-tardis-ui-icon mw-ui-icon-wikimedia-collapse"></span>
+			<span>{{{citizen-tardis-button-label}}}</span>
 		</button>
 	{{/is-parent-section}}{{/is-top-level-section}}
-	<ul id="toc-{{anchor}}-sublist" class="citizen-toc-list">
+	<ul id="toc-{{anchor}}-sublist" class="citizen-tardis-toc-list">
 		{{#array-sections}}
 		{{>TableOfContents__line}}
 		{{/array-sections}}

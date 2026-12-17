@@ -10,22 +10,22 @@
 	object data-toc
 }}
 {{#data-toc}}
-<nav id="citizen-toc" class="citizen-toc citizen-dropdown citizen-page-aside__panel citizen-page-aside__panel--toc{{#citizen-is-collapse-sections-enabled}} citizen-toc--collapse-enabled{{/citizen-is-collapse-sections-enabled}}" aria-labelledby="citizen-page-aside-toc-heading" data-order="{{panel-order}}">
-	<div id="citizen-page-aside-toc-heading" class="citizen-page-aside__heading">{{panel-label}}</div>
-	<details class="citizen-dropdown-details">
+<nav id="citizen-tardis-toc" class="citizen-tardis-toc citizen-tardis-dropdown citizen-tardis-page-aside__panel citizen-tardis-page-aside__panel--toc{{#citizen-tardis-is-collapse-sections-enabled}} citizen-tardis-toc--collapse-enabled{{/citizen-tardis-is-collapse-sections-enabled}}" aria-labelledby="citizen-tardis-page-aside-toc-heading" data-order="{{panel-order}}">
+	<div id="citizen-tardis-page-aside-toc-heading" class="citizen-tardis-page-aside__heading">{{panel-label}}</div>
+	<details class="citizen-tardis-dropdown-details">
 		<summary
-			class="citizen-dropdown-summary"
+			class="citizen-tardis-dropdown-summary"
 			title="{{msg-toc}}"
 			aria-details="mw-panel-toc">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
+			<span class="citizen-tardis-ui-icon mw-ui-icon-wikimedia-listBullet"></span>
 			<span>{{msg-toc}}</span>
 		</summary>
 	</details>
-	<div id="mw-panel-toc" class="citizen-page-aside__body citizen-toc-card citizen-menu__card">
-		<div class="citizen-menu__card-content">
-			<a class="citizen-toc-top citizen-toc-link citizen-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" title="{{msg-citizen-jumptotop}}" href="#top">
-				<div class="citizen-ui-icon mw-ui-icon-wikimedia-arrowUp"></div>
-				<div class="citizen-toc-text">{{msg-citizen-jumptotop}}</div>
+	<div id="mw-panel-toc" class="citizen-tardis-page-aside__body citizen-tardis-toc-card citizen-tardis-menu__card">
+		<div class="citizen-tardis-menu__card-content">
+			<a class="citizen-tardis-toc-top citizen-tardis-toc-link citizen-tardis-page-aside__link cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" title="{{msg-citizen-tardis-jumptotop}}" href="#top">
+				<div class="citizen-tardis-ui-icon mw-ui-icon-wikimedia-arrowUp"></div>
+				<div class="citizen-tardis-toc-text">{{msg-citizen-tardis-jumptotop}}</div>
 			</a>
 			{{>TableOfContents__list}}
 		</div>

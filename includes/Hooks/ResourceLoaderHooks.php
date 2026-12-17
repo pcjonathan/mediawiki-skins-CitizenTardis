@@ -2,16 +2,16 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Hooks;
+namespace MediaWiki\Skins\CitizenTardis\Hooks;
 
 use MediaWiki\Config\Config;
 use MediaWiki\MainConfigNames;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader as RL;
-use MediaWiki\Skins\Citizen\OnWikiJsonReader;
-use MediaWiki\Skins\Citizen\PreferencesConfigProvider;
-use MediaWiki\Skins\Citizen\ShareConfigProvider;
+use MediaWiki\Skins\CitizenTardis\OnWikiJsonReader;
+use MediaWiki\Skins\CitizenTardis\PreferencesConfigProvider;
+use MediaWiki\Skins\CitizenTardis\ShareConfigProvider;
 
 /**
  * Hooks to run relating to the resource loader
@@ -19,50 +19,50 @@ use MediaWiki\Skins\Citizen\ShareConfigProvider;
 class ResourceLoaderHooks {
 
 	/**
-	 * Passes config variables to skins.citizen.scripts ResourceLoader module.
+	 * Passes config variables to skins.citizen-tardis.scripts ResourceLoader module.
 	 * @param RL\Context $context
 	 * @param Config $config
 	 * @return array
 	 */
-	public static function getCitizenResourceLoaderConfig(
+	public static function getCitizenTardisResourceLoaderConfig(
 		RL\Context $context,
 		Config $config
 	) {
 		return [
-			'wgCitizenEnablePreferences' => $config->get( 'CitizenEnablePreferences' ),
-			'wgCitizenOverflowInheritedClasses' => $config->get( 'CitizenOverflowInheritedClasses' ),
-			'wgCitizenOverflowNowrapClasses' => $config->get( 'CitizenOverflowNowrapClasses' ),
-			'wgCitizenShareMode' => $config->get( 'CitizenShareMode' ),
+			'wgCitizenTardisEnablePreferences' => $config->get( 'CitizenTardisEnablePreferences' ),
+			'wgCitizenTardisOverflowInheritedClasses' => $config->get( 'CitizenTardisOverflowInheritedClasses' ),
+			'wgCitizenTardisOverflowNowrapClasses' => $config->get( 'CitizenTardisOverflowNowrapClasses' ),
+			'wgCitizenTardisShareMode' => $config->get( 'CitizenTardisShareMode' ),
 		];
 	}
 
 	/**
-	 * Passes config variables to skins.citizen.preferences ResourceLoader module.
+	 * Passes config variables to skins.citizen-tardis.preferences ResourceLoader module.
 	 *
-	 * citizen-v4-remove — this callback only ships the deprecated
-	 * $wgCitizenThemeDefault; delete it and skin.json's config.json
+	 * citizen-tardis-v4-remove — this callback only ships the deprecated
+	 * $wgCitizenTardisThemeDefault; delete it and skin.json's config.json
 	 * virtual file entry at the 4.0 flip.
 	 *
 	 * @param RL\Context $context
 	 * @param Config $config
 	 * @return array
 	 */
-	public static function getCitizenPreferencesResourceLoaderConfig(
+	public static function getCitizenTardisPreferencesResourceLoaderConfig(
 		RL\Context $context,
 		Config $config
 	) {
 		return [
-			'wgCitizenThemeDefault' => $config->get( 'CitizenThemeDefault' ),
+			'wgCitizenTardisThemeDefault' => $config->get( 'CitizenTardisThemeDefault' ),
 		];
 	}
 
 	/**
-	 * Passes config variables to skins.citizen.commandPalette ResourceLoader module.
+	 * Passes config variables to skins.citizen-tardis.commandPalette ResourceLoader module.
 	 * @param RL\Context $context
 	 * @param Config $config
 	 * @return array
 	 */
-	public static function getCitizenCommandPaletteResourceLoaderConfig(
+	public static function getCitizenTardisCommandPaletteResourceLoaderConfig(
 		RL\Context $context,
 		Config $config
 	) {
@@ -119,7 +119,7 @@ class ResourceLoaderHooks {
 	 * @param Config $config
 	 * @return array<string|string[]>
 	 */
-	public static function getCitizenCommandPaletteSpecialPages(
+	public static function getCitizenTardisCommandPaletteSpecialPages(
 		RL\Context $context,
 		Config $config
 	): array {
@@ -140,12 +140,12 @@ class ResourceLoaderHooks {
 	}
 
 	/**
-	 * Passes config variables to skins.citizen.share ResourceLoader module.
+	 * Passes config variables to skins.citizen-tardis.share ResourceLoader module.
 	 * @param RL\Context $context
 	 * @param Config $config
 	 * @return array{services: array, urlShortener: array{available: bool, qrAvailable: bool}}
 	 */
-	public static function getCitizenShareResourceLoaderConfig(
+	public static function getCitizenTardisShareResourceLoaderConfig(
 		RL\Context $context,
 		Config $config
 	): array {
@@ -180,7 +180,7 @@ class ResourceLoaderHooks {
 	 * @param Config $config
 	 * @return array{overrides: ?array, messages: \stdClass|array<string, string>}
 	 */
-	public static function getCitizenPreferencesOverrides(
+	public static function getCitizenTardisPreferencesOverrides(
 		RL\Context $context,
 		Config $config
 	): array {

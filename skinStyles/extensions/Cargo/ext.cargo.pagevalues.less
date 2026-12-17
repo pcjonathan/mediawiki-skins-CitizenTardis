@@ -1,5 +1,5 @@
 /*
- * Citizen
+ * CitizenTardis
  *
  * SkinStyles for Extension:Cargo
  * Module: ext.cargo.pagevalues
@@ -11,21 +11,21 @@
 @import '../../../resources/mixins.less';
 
 // Disable sticky header since it collides with cargo sticky header
-#citizen-page-header-sticky-sentinel {
+#citizen-tardis-page-header-sticky-sentinel {
 	display: none;
 }
 
-// Apply Citizen sticky header styles
+// Apply CitizenTardis sticky header styles
 .cargo-pagevalues-tableinfo {
 	padding: var( --space-md ) 0;
 	font-size: var( --font-size-small );
 	color: var( --color-subtle );
 	background-color: transparent;
-	.mixin-citizen-sticky-header;
+	.mixin-citizen-tardis-sticky-header;
 
 	// Tweak size to look more like other sticky header
 	h2 {
 		margin: 0;
-		.mixin-citizen-font-styles( 'heading-4' );
+		.mixin-citizen-tardis-font-styles( 'heading-4' );
 	}
 }

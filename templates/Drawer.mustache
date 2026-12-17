@@ -1,16 +1,16 @@
 {{!
-	string msg-citizen-drawer-toggle The label used by the drawer button.
+	string msg-citizen-tardis-drawer-toggle The label used by the drawer button.
 	string msg-sitetitle the contents of the sitesubtitle message key
 }}
-<div class="citizen-drawer citizen-header__item citizen-dropdown">
-	<details class="citizen-dropdown-details">
+<div class="citizen-tardis-drawer citizen-tardis-header__item citizen-tardis-dropdown">
+	<details class="citizen-tardis-dropdown-details">
 		{{>Drawer__button}}
 	</details>
-	<div id="citizen-drawer__card" class="citizen-drawer__card citizen-menu__card">
-		<div class="citizen-menu__card-content">
-			<div class="citizen-drawer__header">
+	<div id="citizen-tardis-drawer__card" class="citizen-tardis-drawer__card citizen-tardis-menu__card">
+		<div class="citizen-tardis-menu__card-content">
+			<div class="citizen-tardis-drawer__header">
 				{{>Drawer__logo}}
-				<div class="citizen-drawer__siteinfo">
+				<div class="citizen-tardis-drawer__siteinfo">
 					{{#data-site-stats}}{{>SiteStats}}{{/data-site-stats}}
 					{{>Wordmark}}
 				</div>

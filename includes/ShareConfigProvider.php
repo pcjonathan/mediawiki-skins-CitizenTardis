@@ -2,16 +2,16 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen;
+namespace MediaWiki\Skins\CitizenTardis;
 
 use MediaWiki\Utils\UrlUtils;
 
 /**
- * Reads on-wiki share service configuration from MediaWiki:Citizen-share-services.json.
+ * Reads on-wiki share service configuration from MediaWiki:CitizenTardis-share-services.json.
  */
 class ShareConfigProvider {
 
-	private const PAGE_NAME = 'Citizen-share-services.json';
+	private const PAGE_NAME = 'CitizenTardis-share-services.json';
 
 	public function __construct(
 		private readonly OnWikiJsonReader $reader,

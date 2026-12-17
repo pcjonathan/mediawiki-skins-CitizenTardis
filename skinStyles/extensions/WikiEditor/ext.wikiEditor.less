@@ -1,5 +1,5 @@
 /*
- * Citizen
+ * CitizenTardis
  *
  * SkinStyles for Extension:WikiEditor
  * Module: ext.wikiEditor
@@ -10,7 +10,7 @@
 
 @wikieditor-button-size: 42px;
 
-.skin-citizen .mw-editform:has( .ext-WikiEditor-ResizingDragBar ) .editOptions {
+.skin-citizen-tardis .mw-editform:has( .ext-WikiEditor-ResizingDragBar ) .editOptions {
 	border-top-left-radius: 0;
 	border-top-right-radius: 0;
 }
@@ -24,7 +24,7 @@
 	// Make into sticky header
 	.wikiEditor-ui-top {
 		border-bottom: 0; /* Bottom border is implemented with box shadow */
-		.mixin-citizen-sticky-header;
+		.mixin-citizen-tardis-sticky-header;
 	}
 }
 
@@ -135,15 +135,15 @@
 					}
 
 					&[ rel='heading-2' ] {
-						.mixin-citizen-font-styles( 'heading-2' );
+						.mixin-citizen-tardis-font-styles( 'heading-2' );
 					}
 
 					&[ rel='heading-3' ] {
-						.mixin-citizen-font-styles( 'heading-3' );
+						.mixin-citizen-tardis-font-styles( 'heading-3' );
 					}
 
 					&[ rel='heading-4' ] {
-						.mixin-citizen-font-styles( 'heading-4' );
+						.mixin-citizen-tardis-font-styles( 'heading-4' );
 					}
 
 					&[ rel='heading-5' ] {
@@ -242,7 +242,7 @@
 		/* Input field label */
 		> label {
 			color: var( --color-subtle );
-			.mixin-citizen-font-styles( 'overline' );
+			.mixin-citizen-tardis-font-styles( 'overline' );
 
 			~ input,
 			~ select {

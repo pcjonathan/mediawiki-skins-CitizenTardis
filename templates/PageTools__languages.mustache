@@ -4,21 +4,21 @@
 	bool is-uls-ready
 }}
 <div
-	id="citizen-page-languages-dropdown"
-	class="citizen-page-languages citizen-page-actions__item citizen-dropdown"
+	id="citizen-tardis-page-languages-dropdown"
+	class="citizen-tardis-page-languages citizen-tardis-page-actions__item citizen-tardis-dropdown"
 >
-	<details class="citizen-dropdown-details">
+	<details class="citizen-tardis-dropdown-details">
 		<summary
-			class="citizen-dropdown-summary citizen-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only {{#is-uls-ready}}mw-interlanguage-selector{{/is-uls-ready}}"
-			title="{{msg-citizen-languages-toggle}}"
-			aria-details="citizen-languages__card"
+			class="citizen-tardis-dropdown-summary citizen-tardis-cdx-button--size-large cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only {{#is-uls-ready}}mw-interlanguage-selector{{/is-uls-ready}}"
+			title="{{msg-citizen-tardis-languages-toggle}}"
+			aria-details="citizen-tardis-languages__card"
 			data-counter-text="{{int-language-count}}">
-			<span class="citizen-ui-icon mw-ui-icon-wikimedia-language"></span>
-			<span>{{msg-citizen-languages-toggle}}</span>
+			<span class="citizen-tardis-ui-icon mw-ui-icon-wikimedia-language"></span>
+			<span>{{msg-citizen-tardis-languages-toggle}}</span>
 		</summary>
 	</details>
-	<div id="citizen-languages__card" class="citizen-menu__card">
-		<div class="citizen-menu__card-content">
+	<div id="citizen-tardis-languages__card" class="citizen-tardis-menu__card">
+		<div class="citizen-tardis-menu__card-content">
 			{{#data-portlets.data-languages}}{{>Menu}}{{/data-portlets.data-languages}}
 			{{#data-portlets.data-variants}}{{>Menu}}{{/data-portlets.data-variants}}
 		</div>

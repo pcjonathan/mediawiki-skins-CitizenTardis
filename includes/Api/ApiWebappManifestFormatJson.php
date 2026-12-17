@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\Api;
+namespace MediaWiki\Skins\CitizenTardis\Api;
 
 use MediaWiki\Api\ApiFormatJson;
 

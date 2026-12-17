@@ -2,21 +2,21 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen;
+namespace MediaWiki\Skins\CitizenTardis;
 
 use MessageLocalizer;
 
 /**
- * Reads on-wiki preferences overrides from MediaWiki:Citizen-preferences.json
+ * Reads on-wiki preferences overrides from MediaWiki:CitizenTardis-preferences.json
  * and resolves custom i18n message keys for the client-side module.
  */
 class PreferencesConfigProvider {
 
 	/**
 	 * Page under the MediaWiki namespace holding admin overrides.
-	 * Shared with SkinCitizen's per-request defaults read.
+	 * Shared with SkinCitizenTardis's per-request defaults read.
 	 */
-	public const PAGE_NAME = 'Citizen-preferences.json';
+	public const PAGE_NAME = 'CitizenTardis-preferences.json';
 
 	private OnWikiJsonReader $reader;
 	private MessageLocalizer $messageLocalizer;
@@ -99,7 +99,7 @@ class PreferencesConfigProvider {
 	 * (isValidFeatureName/isValidFeatureValue in mediawiki.user.js);
 	 * keep the two in sync.
 	 *
-	 * @param array $config Parsed MediaWiki:Citizen-preferences.json
+	 * @param array $config Parsed MediaWiki:CitizenTardis-preferences.json
 	 * @return array<string, string> feature name => default value
 	 */
 	public static function extractDefaults( array $config ): array {

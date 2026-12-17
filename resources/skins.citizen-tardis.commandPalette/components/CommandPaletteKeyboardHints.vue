@@ -1,0 +1,54 @@
+<template>
+	<div class="citizen-tardis-command-palette__footer-hints">
+		<div
+			v-for="hint in resolvedHints"
+			:key="hint.kbd"
+			class="citizen-tardis-keyboard-hint"
+		>
+			<span class="citizen-tardis-keyboard-hint-label">{{ hint.label }}</span>
+			<span class="citizen-tardis-keyboard-hint-keys">
+				<kbd
+					v-for="( key, i ) in hint.keys"
+					:key="`${ hint.kbd }-${ i }`"
+					class="citizen-tardis-keyboard-hint-key"
+				>{{ key }}</kbd>
+			</span>
+		</div>
+	</div>
+</template>
+
+<script>
+const { defineComponent, computed } = require( 'vue' );
+
+// @vue/component
+module.exports = exports = defineComponent( {
+	name: 'CommandPaletteKeyboardHints',
+	props: {
+		hints: {
+			type: Array,
+			required: true
+		}
+	},
+	setup( props ) {
+		const resolvedHints = computed( () => props.hints.map( ( hint ) => ( {
+			label: mw.message( hint.msgKey ).text(),
+			kbd: hint.kbd,
+			keys: hint.keys
+		} ) ) );
+
+		return {
+			resolvedHints
+		};
+	}
+} );
+</script>
+
+<style lang="less">
+@import 'mediawiki.skin.variables.less';
+
+.citizen-tardis-command-palette__footer-hints {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var( --space-sm );
+}
+</style>

@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen;
+namespace MediaWiki\Skins\CitizenTardis;
 
 /**
  * Discovers cache-compat slices in resources/compat/ and derives the HTML
@@ -21,7 +21,7 @@ final class CompatSlices {
 	 * The data-mw- prefix is reserved by core (Sanitizer::isReservedDataAttribute),
 	 * so wikitext cannot forge one: a gate can trust the marker it reads.
 	 */
-	public const GENERATION_ATTRIBUTE = 'data-mw-citizen-html';
+	public const GENERATION_ATTRIBUTE = 'data-mw-citizen-tardis-html';
 
 	/** @var array<string, string[]> slice versions memoized per base path */
 	private static array $versionCache = [];
@@ -82,7 +82,7 @@ final class CompatSlices {
 	 * therefore never orphan a gate, and nothing has to enumerate generations.
 	 *
 	 * Dots are kept: an attribute selector quotes its value anyway
-	 * ( [ data-mw-citizen-html~='3.22' ] ), so mangling them buys nothing.
+	 * ( [ data-mw-citizen-tardis-html~='3.22' ] ), so mangling them buys nothing.
 	 */
 	public static function getGenerationMarker( string $basePath ): ?string {
 		$versions = self::getSliceVersions( $basePath );

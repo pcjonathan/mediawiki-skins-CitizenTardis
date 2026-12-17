@@ -38,7 +38,7 @@
 #articleFeedbackv5-sort-select,
 .filter-active #articleFeedbackv5-filter-select,
 .filter-active #articleFeedbackv5-sort-select {
-	font-family: var( --font-family-citizen-base );
+	font-family: var( --font-family-citizen-tardis-base );
 	color: var( --color-base );
 }
 
@@ -87,11 +87,11 @@
 	top: 0;
 	z-index: 5;
 	padding-top: var( --space-md );
-	.mixin-citizen-frosted-glass;
+	.mixin-citizen-tardis-frosted-glass;
 
 	// --height-sticky-header keeps its measured value while the bar is
 	// hidden; consumers gate on the visibility class.
-	.citizen-sticky-header-visible & {
+	.citizen-tardis-sticky-header-visible & {
 		top: calc( var( --height-sticky-header ) * 2 );
 	}
 }

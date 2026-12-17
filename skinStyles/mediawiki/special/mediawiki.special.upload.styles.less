@@ -5,7 +5,7 @@
 // A fixed-width clip would cut the last letter of translations that end without a colon
 // `.notdef` carries a box because the OTS font sanitizer rejects an empty glyf table
 @font-face {
-	font-family: 'citizen-hide-colon';
+	font-family: 'citizen-tardis-hide-colon';
 	src: url( data:font/woff2;base64,d09GMgABAAAAAAEkAAoAAAAAAnwAAADeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAPAoYNgE2AiQDCAsGAAQgBWYHJhvfAcgeB3aTD7UO3lzk6oz0IZ7v24/dN7OoJNFESOK1kAK1QUpy+pK/um0815dnQxHBI8L4QDCkrv3A89RHJydykij3MNGitsAsorYAI2yeTu54ONwOYRAm1NZGnZlPKwYiyD68t8DTctJXywN95RsAwBUoNI614Nhwi1VD1NiXhTy3fPlFAFBgIBhYAQwQRnqnzDmBINx8/Dv+r3f/wc9jKGRmohUIGywT8QATKxMQlCGgAAAw3AmIDQSUNRtaxoY4tF9Rdt3cwNJF1W/UBRC2KTkhKU1aLhoOY+n0HA== ) format( 'woff2' );
 	font-display: block;
 	unicode-range: U+003A, U+FF1A;
@@ -31,7 +31,7 @@
 	#mw-htmlform-source {
 		flex-grow: 1;
 		order: -1;
-		.mixin-citizen-font-styles( 'small' );
+		.mixin-citizen-tardis-font-styles( 'small' );
 
 		&,
 		tbody,
@@ -98,7 +98,7 @@
 						> label {
 							overflow: hidden;
 							text-overflow: ellipsis;
-							font-family: 'citizen-hide-colon', var( --font-family-base );
+							font-family: 'citizen-tardis-hide-colon', var( --font-family-base );
 						}
 
 						// The label names the source field, not the radio, so the radio covers the tab to
@@ -237,7 +237,7 @@
 			background: transparent;
 			border: 1px solid var( --border-color-interactive );
 			border-radius: var( --border-radius-base );
-			.mixin-citizen-button-quiet();
+			.mixin-citizen-tardis-button-quiet();
 		}
 	}
 
@@ -248,7 +248,7 @@
 	#mw-upload-thumbnail {
 		margin: 0 auto;
 		text-align: center;
-		.mixin-citizen-font-styles( 'small' );
+		.mixin-citizen-tardis-font-styles( 'small' );
 
 		canvas {
 			border: var( --border-base );
@@ -282,7 +282,7 @@
 	textarea,
 	select#wpLicense {
 		font-family: inherit;
-		.mixin-citizen-cdx-input();
+		.mixin-citizen-tardis-cdx-input();
 	}
 
 	// The summary is the file page's initial wikitext; on a re-upload the same ID is a one-line input.
@@ -301,7 +301,7 @@
 		cursor: pointer;
 		border: 1px solid transparent;
 		border-radius: var( --border-radius-base );
-		.mixin-citizen-button-progressive();
+		.mixin-citizen-tardis-button-progressive();
 	}
 
 	// The warning form offers its choices beside the submit button.

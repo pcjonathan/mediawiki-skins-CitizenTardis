@@ -2,15 +2,15 @@
 
 declare( strict_types=1 );
 
-namespace MediaWiki\Skins\Citizen\ResourceLoader;
+namespace MediaWiki\Skins\CitizenTardis\ResourceLoader;
 
 use MediaWiki\ResourceLoader\Context;
 use MediaWiki\ResourceLoader\SkinModule;
-use MediaWiki\Skins\Citizen\CompatSlices;
+use MediaWiki\Skins\CitizenTardis\CompatSlices;
 
 /**
  * SkinModule that splices cache-compat slices into this module's styles while
- * $wgCitizenCompat is enabled. Slices ride the EXISTING module name because
+ * $wgCitizenTardisCompat is enabled. Slices ride the EXISTING module name because
  * old cached HTML only references module names that existed when it was
  * generated — a new module could never reach stale pages render-blocking.
  *
@@ -22,7 +22,7 @@ class CompatSkinModule extends SkinModule {
 	 * @return string[] slice paths relative to the skin directory, oldest first
 	 */
 	private function getCompatStyleFiles(): array {
-		if ( !$this->getConfig()->get( 'CitizenCompat' ) ) {
+		if ( !$this->getConfig()->get( 'CitizenTardisCompat' ) ) {
 			return [];
 		}
 
@@ -47,7 +47,7 @@ class CompatSkinModule extends SkinModule {
 	 */
 	public function getDefinitionSummary( Context $context ) {
 		$summary = parent::getDefinitionSummary( $context );
-		$summary[] = [ 'citizenCompatSlices' => $this->getCompatStyleFiles() ];
+		$summary[] = [ 'citizenTardisCompatSlices' => $this->getCompatStyleFiles() ];
 
 		return $summary;
 	}
