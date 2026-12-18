@@ -168,6 +168,15 @@
 	color: var( --color-progressive );
 }
 
+/* ...and some boxes set every link to #000, which left red links black (unreadable in dark). */
+.skin-citizen-tardis .mw-parser-output .mainpage a.new {
+	color: var( --color-link-red );
+}
+
+.skin-citizen-tardis .mw-parser-output .mainpage a.new:hover {
+	color: var( --color-link-red--hover );
+}
+
 /* Captions over the portrait cards keep the gadget's gold, which reads on photos. */
 .skin-citizen-tardis .mw-parser-output .mainpage .gallerytext a:not( .new ) {
 	color: inherit;
