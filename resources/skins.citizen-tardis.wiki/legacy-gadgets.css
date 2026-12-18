@@ -1049,6 +1049,7 @@
 /* EmbedVideo's click-to-play notice sits on a fixed dark grey strip in both themes;
    the skin's link colour vanished on it. Follow the notice's light text instead. */
 .skin-citizen-tardis .embedvideo-privacyNotice__content a {
-	color: inherit;
+	/* !important: the infobox link rule above is !important and videos sit in infoboxes */
+	color: inherit !important;
 	text-decoration: underline;
 }
