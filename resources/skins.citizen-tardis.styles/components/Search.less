@@ -98,5 +98,21 @@
 		> .citizen-tardis-dropdown[ open ] > .citizen-tardis-menu__card {
 			transition: none;
 		}
+
+		// The plain search box covers the header until the command palette takes
+		// over, so its close button moves to the end of the box
+		.citizen-tardis-dropdown-details[ open ]:has( + .citizen-tardis-menu__card ) {
+			min-width: 2.5rem;
+
+			> .citizen-tardis-dropdown-summary {
+				position: fixed;
+				top: ~'calc( var( --space-xs ) + 0.5rem )';
+				right: ~'calc( var( --space-xs ) + 0.5rem )';
+			}
+
+			+ .citizen-tardis-menu__card #searchInput {
+				margin-inline-end: 3.5rem;
+			}
+		}
 	}
 }

@@ -310,6 +310,11 @@
 			display: contents;
 		}
 
+		// Unlike the rest, a closed card's visibility is inherited by the list
+		&.citizen-tardis-dropdown .citizen-tardis-menu__card {
+			visibility: visible;
+		}
+
 		.citizen-tardis-toc-top {
 			// A long outline overflows this scrolling column. The heading and list
 			// cannot shrink below their content, but the row's explicit min-height

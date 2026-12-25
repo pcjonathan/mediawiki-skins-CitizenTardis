@@ -71,6 +71,8 @@
 			margin-inline: var( --space-xxs );
 			// Alt text is empty so the separator is not announced; the list
 			// markup already conveys the boundary to assistive technology.
+			// Safari before 17.4 rejects the alt text form, so the plain one comes first.
+			content: '·';
 			content: '·' / '';
 		}
 
