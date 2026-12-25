@@ -13,6 +13,8 @@
  * Contents:
  *   1. moveHatnoteAboveInfobox: port of the mobile hatnote mover that lived in
  *      MediaWiki:Citizen.js (which is not loaded by this skin).
+ *   2. scaleImageMaps: keeps image map links lined up with images that are
+ *      shown smaller than their set size (the main page Transmat buttons).
  */
 
 /**
@@ -71,10 +73,43 @@ function createLegacyGadgets( { document, window, bodyContent } ) {
 	}
 
 	/**
+	 * Image map coordinates are fixed pixels for the image's set width. Rescale
+	 * them whenever the image is displayed at another width.
+	 *
+	 * @return {void}
+	 */
+	function scaleImageMaps() {
+		if ( !window || typeof window.ResizeObserver !== 'function' ) {
+			return;
+		}
+		bodyContent.querySelectorAll( 'img[usemap]' ).forEach( ( img ) => {
+			const name = img.getAttribute( 'usemap' ).replace( /^#/, '' );
+			const map = Array.from( bodyContent.querySelectorAll( 'map' ) )
+				.find( ( element ) => element.name === name );
+			const setWidth = Number( img.getAttribute( 'width' ) );
+			if ( !map || !setWidth ) {
+				return;
+			}
+			const areas = Array.from( map.querySelectorAll( 'area[coords]' ) )
+				.map( ( area ) => ( { area, coords: area.coords.split( ',' ).map( Number ) } ) );
+			new window.ResizeObserver( () => {
+				if ( !img.clientWidth ) {
+					return;
+				}
+				const ratio = img.clientWidth / setWidth;
+				areas.forEach( ( { area, coords } ) => {
+					area.coords = coords.map( ( value ) => Math.round( value * ratio ) ).join( ',' );
+				} );
+			} ).observe( img );
+		} );
+	}
+
+	/**
 	 * @return {void}
 	 */
 	function init() {
 		moveHatnoteAboveInfobox();
+		scaleImageMaps();
 	}
 
 	return { init };

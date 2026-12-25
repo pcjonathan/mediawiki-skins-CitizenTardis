@@ -25,7 +25,8 @@
 
 	// Banners marked noresize normally scroll sideways inside their figure; on
 	// the main page they scale down to the column instead.
-	.mainpage .noresize figure img.mw-file-element {
+	.mainpage .noresize figure img.mw-file-element,
+	.mainpage figure.noresize img.mw-file-element {
 		max-width: 100%;
 		height: auto;
 	}
@@ -74,11 +75,16 @@
 		text-transform: uppercase;
 	}
 
+	// The headline sizes itself to this box, so a long word never has to break
+	.mainpage-box-about {
+		container-type: inline-size;
+	}
+
 	.mainpage-box-about .header {
 		margin-bottom: 1rem;
 		padding: 0;
 		border: 0;
-		font-size: clamp( 2rem, 1.2rem + 3.5vw, 3.5rem );
+		font-size: ~'clamp( 1.5rem, 11cqi, 3.5rem )';
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: 0.02em;
