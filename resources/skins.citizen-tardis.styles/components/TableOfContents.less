@@ -346,12 +346,16 @@
 	// min-content of a track that is allowed to reach zero — which is zero.
 	// Bounded so it can never reach the page actions at the other edge; both
 	// are fixed to the same block position and neither knows the other is there.
+	body:has( .citizen-tardis-page-languages ) {
+		--citizen-tardis-toolbar-buttons: 6;
+	}
+
 	.citizen-tardis-toc--tracking .citizen-tardis-dropdown-summary {
 		inline-size: max-content;
 		// Against the viewport, not the parent: this control's own ancestors are
 		// content-sized, so a percentage here resolves against a box that is
 		// itself waiting on this one.
-		max-inline-size: ~'calc( 100vw - var( --toolbar-size ) * 4 - var( --space-xs ) * 4 )';
+		max-inline-size: ~'calc( 100vw - var( --toolbar-size ) * var( --citizen-tardis-toolbar-buttons, 5 ) - var( --space-xs ) * 4 )';
 		padding-inline: var( --space-sm );
 		overflow: hidden;
 	}

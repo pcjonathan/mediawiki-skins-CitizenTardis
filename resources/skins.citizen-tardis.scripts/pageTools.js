@@ -5,9 +5,10 @@ const
 	VIEWS_ID = 'p-views',
 	ASSOCIATED_ID = 'p-associated-pages',
 	LIST_SELECTOR = '.citizen-tardis-menu__content-list',
-	// The one action worth a permanent slot. Both ids can be present; the
+	// The actions worth a permanent slot. Both edit ids can be present; the
 	// merged-button rule in Pagetools.less decides which of them is drawn.
-	KEEP_SELECTOR = '#ca-ve-edit, #ca-edit',
+	// Pagetools.less hides the others until they are moved, so keep it in step.
+	KEEP_SELECTOR = '#ca-ve-edit, #ca-edit, #ca-history',
 	// What MenuItemDecorator::addButtonClassesToMenuItems adds. A list, not a
 	// prefix match, so nothing else can be taken by mistake.
 	BUTTON_CLASSES = [

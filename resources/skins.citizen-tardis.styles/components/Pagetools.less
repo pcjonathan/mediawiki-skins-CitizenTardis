@@ -138,6 +138,15 @@
 
 // To avoid more menu from overflow in narrow screen
 @media ( max-width: @max-width-breakpoint-tablet ) {
+	// pageTools.js moves these into the menu. Hidden until then, so the bar
+	// does not show them for a moment and then change.
+	.client-js .citizen-tardis-page-actions:has( #citizen-tardis-page-actions-more__card ) .citizen-tardis-page-actions__tabs {
+		#p-associated-pages,
+		#p-views li:not( #ca-ve-edit, #ca-edit, #ca-history ) {
+			display: none;
+		}
+	}
+
 	.citizen-tardis-page-actions {
 		position: fixed;
 		// Inset by the offsets, not by a margin. A margin here would sit on top
