@@ -869,7 +869,8 @@
 				"resources/skins.citizen-tardis.wiki/roundels.css",
 				"resources/skins.citizen-tardis.wiki/sidebar.css",
 				"resources/skins.citizen-tardis.wiki/components.css",
-				"resources/skins.citizen-tardis.wiki/legacy-gadgets.css"
+				"resources/skins.citizen-tardis.wiki/legacy-gadgets.css",
+				"resources/skins.citizen-tardis.wiki/template-styles.css"
 			]
 		}
 	},

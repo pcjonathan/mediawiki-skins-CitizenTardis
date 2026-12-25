@@ -1,0 +1,965 @@
+/*
+ * Styles for the wiki's own templates.
+ *
+ * These replace the on-wiki "modularStyles" gadget (MediaWiki:Gadget-ms-*.css) for
+ * this skin. Colours come from the theme unless a box is meant to look the same in
+ * both themes (warnings, timelines and the release grid).
+ */
+
+/* ---------------------------------------------------------------------------
+ * Badges at the top of articles ({{real world}}, {{stub}}, {{ImageLink}} ...)
+ * One row, level with each other and in the order they are written.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .mw-parser-output :is( .stub-type, #stub-type ) {
+	display: inline-block;
+	float: none;
+	clear: none;
+	vertical-align: top;
+	margin: 0 0.5em 0.5em 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Disambiguation notes: {{Dablink}} (.dabtag) and {{dab page}} (#dabtag)
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .mw-parser-output :is( .dabtag, #dabtag ) {
+	/* Its own box, so it stops at the infobox instead of running behind it */
+	display: flow-root;
+	margin-block: 0 var( --space-md );
+	padding: var( --space-xs ) var( --space-sm ) var( --space-xs ) var( --space-md );
+	font-size: var( --font-size-small );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-left: 3px solid var( --color-progressive );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output :is( .dabtag, #dabtag ) :is( dl, dd ) {
+	margin: 0;
+	text-indent: 0 !important;
+}
+
+/* The template marks its links up as code */
+.skin-citizen-tardis .mw-parser-output #dabtag code {
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Notices about an article ({{cleanup}}, {{conjecture}}, {{spoiler}} ...)
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .mw-parser-output div#article-type {
+	display: flow-root;
+	margin: 0 0 var( --space-md );
+	padding: var( --space-sm ) var( --space-md );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output div#type-title {
+	font-size: 1.25em;
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.3;
+	color: var( --color-emphasized );
+}
+
+.skin-citizen-tardis .mw-parser-output div#article-type p {
+	margin: 0.35em 0 0;
+	font-size: var( --font-size-small );
+	line-height: 1.45;
+}
+
+/* Each kind of notice has its own picture down the left side */
+.skin-citizen-tardis .mw-parser-output div#article-type:is( .type-nc, .type-disambig, .type-inuse, .type-update, .type-cleanup, .type-listy, .type-delete, .type-oou, .type-rename, .type-merge, .type-spoiler, .type-conjecture, .type-talk, .type-doctorwhich, .type-nonfiction, .type-prefix, .type-demonym ) {
+	--notice-picture-width: clamp( 88px, 28%, 200px );
+	position: relative;
+	box-sizing: border-box;
+	min-height: 104px;
+	padding-left: calc( var( --notice-picture-width ) + var( --space-md ) );
+	overflow: hidden;
+}
+
+.skin-citizen-tardis .mw-parser-output div#article-type:is( .type-nc, .type-disambig, .type-inuse, .type-update, .type-cleanup, .type-listy, .type-delete, .type-oou, .type-rename, .type-merge, .type-spoiler, .type-conjecture, .type-talk, .type-doctorwhich, .type-nonfiction, .type-prefix, .type-demonym )::before {
+	content: '';
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var( --notice-picture-width );
+	background: var( --notice-picture ) top / var( --notice-picture-size, cover ) no-repeat;
+}
+
+/* Phones: the whole picture at the top corner, not a tall slice of it */
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .mw-parser-output div#article-type {
+		--notice-picture-size: 100% auto;
+	}
+}
+
+.skin-citizen-tardis .mw-parser-output div.type-nc { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/f/f1/Journal200px.png ); }
+.skin-citizen-tardis .mw-parser-output div.type-disambig { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/a/af/Transferring.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-inuse { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/e/e0/Inuse200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-update { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/3/37/Update200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-cleanup { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/5/58/Thirteen_repairing_timeship.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-listy { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/3/3a/Explain_explain_Journey%27s_End.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-delete { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/6/6b/Delete200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-oou { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/6/63/Oou200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-rename { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/1/1e/Rename200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-merge { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/9/99/Merging_Tremaster.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-spoiler { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/7/7f/Spoiler200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-conjecture { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/c/c3/Conjecture200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-talk { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/b/b4/Talk200px.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-doctorwhich { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/a/af/WhichDoctor.jpg ); }
+.skin-citizen-tardis .mw-parser-output div.type-nonfiction { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/2/26/Nonfiction.png ); }
+.skin-citizen-tardis .mw-parser-output div.type-prefix { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/d/d5/Prefix.png ); --notice-picture-size: contain; }
+.skin-citizen-tardis .mw-parser-output div.type-demonym { --notice-picture: url( https://tardis.wiki/images/Tardis_Images/c/c6/Demonym200px.jpg ); }
+
+/* {{pullout}}: the notice with a coloured tab beside it */
+.skin-citizen-tardis .mw-parser-output .pullout-wrapper {
+	display: flex;
+}
+
+.skin-citizen-tardis .mw-parser-output .pullout-content div#article-type {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+
+.skin-citizen-tardis .mw-parser-output .pullout-content {
+	border: 1px solid var( --border-color-base );
+}
+
+.skin-citizen-tardis .mw-parser-output .pullout-handle {
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	width: 40px;
+	height: 56px;
+	padding-left: 14px;
+	font-size: 2em;
+	border-radius: 24px 0 0 24px;
+}
+
+.skin-citizen-tardis .mw-parser-output .pullout-left-arrow {
+	display: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Boxes
+ * ------------------------------------------------------------------------- */
+
+/* {{Shortcut}} */
+.skin-citizen-tardis .mw-parser-output div.shortcut {
+	float: right;
+	margin: 0 0 var( --space-sm ) var( --space-sm );
+	padding: 0.5em 0.75em;
+	font-size: var( --font-size-small );
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.4;
+	text-align: center;
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output > div.shortcut {
+	display: inline-block;
+	float: none;
+	margin: 0 var( --space-xs ) var( --space-sm ) 0;
+}
+
+/* {{Section stub}}, {{Section cleanup}} and the right-hand version */
+.skin-citizen-tardis .mw-parser-output :is( div#inline-box, div#inline-box-rt ) {
+	box-sizing: border-box;
+	float: left;
+	width: 250px;
+	max-width: 100%;
+	margin: 0.5em var( --space-md ) var( --space-sm ) 0;
+	padding: 0.65em 0.75em;
+	font-size: var( --font-size-small );
+	line-height: 1.4;
+	text-align: center;
+	color: var( --color-base );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output div#inline-box-rt {
+	float: right;
+	margin: 0.5em 0 var( --space-sm ) var( --space-md );
+}
+
+.skin-citizen-tardis .mw-parser-output :is( div#inline-box, div#inline-box-rt ) p {
+	margin: 0.3em 0 0;
+	color: var( --color-subtle );
+}
+
+/* File licences */
+.skin-citizen-tardis .mw-parser-output #license {
+	box-sizing: border-box;
+	width: 80%;
+	margin: 0 auto;
+	padding: 0.65em 1em;
+	font-size: 0.95em;
+	line-height: 1.45;
+	border: 2px solid var( --border-color-base );
+	border-color: color-mix( in srgb, var( --color-progressive ) 45%, transparent );
+	border-radius: 14px;
+}
+
+.skin-citizen-tardis .mw-parser-output #license + #license {
+	margin-top: 0.5em;
+}
+
+/* General message boxes */
+.skin-citizen-tardis .mw-parser-output #box {
+	margin: 0.8em auto 1.5em;
+	padding: 1em 1em 1.25em;
+	font-size: 0.95em;
+	background-color: var( --color-surface-2 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output :is( #tech, .tech ) {
+	box-sizing: border-box;
+	width: 95%;
+	margin: 1.5em auto;
+	padding: 0.65em 0.75em;
+	font-size: 0.95em;
+	background-color: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output #glow {
+	box-sizing: border-box;
+	width: 95%;
+	margin: auto;
+	padding: 0.5em 1em;
+	font-size: 0.95em;
+	line-height: 1.4;
+	border: 1px solid var( --color-progressive );
+	border-radius: var( --border-radius-medium );
+	box-shadow: 0 0 24px color-mix( in srgb, var( --color-progressive ) 45%, transparent );
+}
+
+/* Crew lists ({{Uncred box}}, {{Audio crew}}) */
+.skin-citizen-tardis .mw-parser-output :is( #crew, #crewtop ) {
+	clear: both;
+	margin-inline: auto;
+	padding: 0.75em;
+	font-size: 0.85em;
+	line-height: 1.3;
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium );
+}
+
+.skin-citizen-tardis .mw-parser-output #crewtop {
+	margin-bottom: 0.75em;
+}
+
+.skin-citizen-tardis .mw-parser-output :is( #crew, #crewtop ) p {
+	margin-bottom: 0;
+}
+
+.skin-citizen-tardis .mw-parser-output :is( #crew, #crewtop ) p + ul {
+	margin-top: 0;
+}
+
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .mw-parser-output :is( div#inline-box, div#inline-box-rt ) {
+		float: none;
+		width: auto !important;
+		margin-inline: 0;
+	}
+
+	.skin-citizen-tardis .mw-parser-output :is( #license, #tech, .tech, #glow ) {
+		width: auto;
+	}
+
+	/* The templates leave room at the side with inline margins */
+	.skin-citizen-tardis .mw-parser-output :is( #crew, #crewtop ) {
+		max-width: none !important;
+		margin-inline: 0 !important;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Year, decade, century, day and weekday navigation (.timeline)
+ * Drawn like an infobox: a title band over a quiet box. The templates set
+ * sizes, margins and white lines inline, hence the !important.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .mw-parser-output .timeline {
+	box-sizing: border-box;
+	float: right;
+	clear: right;
+	width: 252px !important;
+	margin: 0 0 var( --space-md ) var( --space-md ) !important;
+	padding: 0;
+	overflow: hidden;
+	font-size: var( --font-size-small );
+	line-height: 1.6;
+	text-align: center;
+	color: var( --color-base );
+	background: var( --color-surface-2 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-medium ) !important;
+	border-spacing: 0;
+}
+
+.skin-citizen-tardis .mw-parser-output div.timeline {
+	padding: 0 0.75em 0.6em;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline td {
+	padding: 0.35em 0.2em !important;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline td:only-child {
+	padding-inline: 0.75em !important;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline p {
+	margin: 0;
+}
+
+/* The years in a century, side by side rather than one to a line */
+.skin-citizen-tardis .mw-parser-output .timeline ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.1em 0.75em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline li {
+	margin: 0;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline tr:last-child > td {
+	padding-bottom: 0.6em !important;
+}
+
+/* Title band */
+.skin-citizen-tardis .mw-parser-output .timeline tr:first-child > td:only-child[ style*='150%' ],
+.skin-citizen-tardis .mw-parser-output .timeline > #wh {
+	padding: 0.5em 0.75em !important;
+	font-family: inherit;
+	font-size: 1.2em !important;
+	font-style: normal;
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.4 !important;
+	color: var( --color-emphasized );
+	background: var( --color-tardis-band );
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline > #wh {
+	margin: 0 -0.625em 0.4em;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline tr:first-child > td:only-child[ style*='150%' ] a {
+	color: inherit;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline > #wh + hr {
+	display: none;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline hr {
+	height: 1px;
+	margin: 0 0 0.5em;
+	background: var( --border-color-base );
+	border: 0;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline tr[ style*='dashed' ] {
+	border-color: var( --border-color-base ) !important;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline a {
+	white-space: nowrap;
+}
+
+.skin-citizen-tardis .mw-parser-output .timeline figure {
+	margin-block: 0;
+}
+
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .mw-parser-output .timeline {
+		float: none;
+		width: 100% !important;
+		margin: 0 0 var( --space-md ) !important;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Release grid ({{BFT}}): marked cells, with a highlight following the pointer
+ * along the row and column.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .wikitable#grid {
+	overflow: auto hidden;
+}
+
+.skin-citizen-tardis .wikitable#grid tr > :is( th, td ) {
+	position: relative;
+	padding: 0.2em 0.3em;
+	border: 1px solid #4e7dab;
+}
+
+.skin-citizen-tardis .wikitable#grid tr > th {
+	color: #fff;
+	background: #012c57;
+}
+
+.skin-citizen-tardis .wikitable#grid tr > td {
+	color: #0b1a2b;
+	background: #6c97c1;
+	border-color: #012c57;
+}
+
+.skin-citizen-tardis .wikitable#grid tr > td:not( [id] ),
+.skin-citizen-tardis .wikitable#grid tr > td#X {
+	color: #fff;
+	background: #024;
+	border-color: #4e7dab;
+}
+
+.skin-citizen-tardis .wikitable#grid tr > td:not( [id] ) {
+	background: #012c57;
+}
+
+.skin-citizen-tardis .wikitable#grid tr:hover > td#O {
+	background: #5c8cbb;
+}
+
+.skin-citizen-tardis .wikitable#grid td a {
+	color: #fff;
+}
+
+.skin-citizen-tardis .wikitable#grid td a.new {
+	color: #ffb9b9;
+}
+
+/* The dot links fill their cell, so they are easier to hit */
+.skin-citizen-tardis .wikitable#grid td#X > a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+.skin-citizen-tardis .wikitable#grid :is( td, th ):nth-of-type( n + 2 ):hover::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: -5000px;
+	width: 100%;
+	height: 10000px;
+	z-index: 1;
+	background: #3772b1;
+	opacity: 0.2;
+	pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Family trees ({{Familytree}})
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis :is( .family-tree-table-cell, .family-tree-line-table ) {
+	margin: 0;
+	padding: 0;
+}
+
+.skin-citizen-tardis .family-tree-line-table {
+	border-spacing: 0;
+}
+
+.skin-citizen-tardis .family-tree-line {
+	width: 1em;
+	height: 1em;
+	padding: 0;
+}
+
+.skin-citizen-tardis .family-tree-line-dashed-right {
+	border-right: 1px dashed var( --color-subtle );
+}
+
+.skin-citizen-tardis .family-tree-line-dashed-bottom {
+	border-bottom: 1px dashed var( --color-subtle );
+}
+
+.skin-citizen-tardis .family-tree-line-solid-right {
+	border-right: 1px solid var( --color-subtle );
+}
+
+.skin-citizen-tardis .family-tree-line-solid-bottom {
+	border-bottom: 1px solid var( --color-subtle );
+}
+
+.skin-citizen-tardis .family-tree-element {
+	padding: 0.3em 0.5em;
+	text-align: center;
+	color: var( --color-base );
+	background-color: var( --color-surface-3 );
+}
+
+/* ---------------------------------------------------------------------------
+ * User warnings ({{Warn1}} to {{Warn4}}, and the blocked message)
+ * The level colours are the same in both themes; text is dark or white to suit.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 ) {
+	position: relative;
+	box-sizing: border-box;
+	width: 80%;
+	max-width: 600px;
+	margin: 3em auto;
+	padding: 1.5em 1.75em;
+	line-height: 1.45;
+	text-align: center;
+	border-radius: 2px;
+	box-shadow: 0 4px 7px rgba( 0, 0, 0, 0.2 );
+}
+
+.skin-citizen-tardis .warn1 {
+	color: #1c2606;
+	background: #8cb82c;
+}
+
+.skin-citizen-tardis .warn2 {
+	color: #2e2c00;
+	background: #fdf23d;
+}
+
+.skin-citizen-tardis .warn3 {
+	color: #2b1700;
+	background: #f08400;
+}
+
+.skin-citizen-tardis .warn4 {
+	color: #fff;
+	background: #a82626;
+}
+
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 ) :is( p, a, a:visited, a:hover, a.new, #wh ) {
+	color: inherit;
+}
+
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 ) a {
+	text-decoration: underline;
+}
+
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 ) hr {
+	height: 1px;
+	background: currentColor;
+	border: 0;
+	opacity: 0.5;
+}
+
+.skin-citizen-tardis #wh {
+	font-family: var( --font-family-serif );
+	font-size: 1.8em;
+	font-style: italic;
+	line-height: 1.2;
+}
+
+/* Old staff signatures have a white label that relies on dark text */
+.skin-citizen-tardis .mw-parser-output span[ style^='background:white;padding' ] {
+	color: #202122;
+}
+
+/* Signatures bring their own background */
+.skin-citizen-tardis .warn4 [style*='background'] a {
+	color: #380e0a;
+}
+
+/* Sticky tape over the top corners */
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::before,
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::after {
+	content: '';
+	position: absolute;
+	top: -25px;
+	width: 80px;
+	height: 30px;
+	background: #e6dda4;
+	opacity: 0.5;
+}
+
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::before {
+	right: -30px;
+	width: 125px;
+	transform: rotate( 25deg );
+}
+
+.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::after {
+	left: -40px;
+	transform: rotate( -45deg );
+}
+
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 ) {
+		width: auto;
+	}
+
+	.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::before,
+	.skin-citizen-tardis :is( .warn1, .warn2, .warn3, .warn4 )::after {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Transmat pages: a feature at the top and cards in columns
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .mw-parser-output .feature {
+	display: flow-root;
+	margin-bottom: var( --space-lg );
+	font-size: 1.1em;
+	line-height: 1.6;
+}
+
+.skin-citizen-tardis .mw-parser-output .feature-title {
+	margin-bottom: 0.4em;
+	font-size: 2.25em;
+	font-weight: var( --font-weight-bold );
+	line-height: 1.1;
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-box-cols {
+	columns: 16rem 3;
+	column-gap: var( --space-md );
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-box {
+	break-inside: avoid;
+	margin-bottom: var( --space-md );
+	padding: var( --space-md );
+	background: var( --color-surface-1 );
+	border: 1px solid var( --border-color-base );
+	border-radius: 10px;
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-box figure {
+	margin-inline: auto;
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-box img {
+	max-width: 100%;
+	height: auto;
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-tit {
+	margin-bottom: 0.6em;
+	font-size: 1.25em;
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.3;
+	color: var( --color-emphasized );
+}
+
+.skin-citizen-tardis .mw-parser-output .tr-cap {
+	margin-bottom: 0.75em;
+	font-size: var( --font-size-small );
+	font-style: italic;
+	text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+ * Forum archives. The archive templates draw a grey panel with black text
+ * inline, so links inside need colours that suit the grey in both themes.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .forum-archive {
+	padding: 13px;
+}
+
+.skin-citizen-tardis #thread.forum-archive {
+	color: #000;
+	background: #a0a0a0;
+	border-radius: 10px;
+}
+
+.skin-citizen-tardis .forum-archive a:not( .new, .cdx-button ) {
+	color: #14286b;
+}
+
+.skin-citizen-tardis .forum-archive a.new {
+	color: #7a0f24;
+}
+
+.skin-citizen-tardis .mw-parser-output .forum-archive div.shortcut {
+	color: #fff;
+	background: #5a5a72;
+	border-color: #84849a;
+}
+
+.skin-citizen-tardis .mw-parser-output .forum-archive div.shortcut a {
+	color: inherit;
+}
+
+.skin-citizen-tardis #thread :is( .opening-post, .post, .removed ) {
+	margin: 0.75em 0;
+	padding: 0.75em 1em;
+	color: #121212;
+	background: #d2d2d2;
+	border: 1px solid #84849a;
+	border-radius: 8px;
+}
+
+.skin-citizen-tardis #thread .replies {
+	margin-left: 1.5em;
+}
+
+.skin-citizen-tardis #thread .quote {
+	margin: 0.5em 0;
+	padding: 0.5em 0.75em;
+	background: #bdbcc6;
+	border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Infobox layout (its colours are in legacy-gadgets.css, section D)
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .portable-infobox :is( .pi-title, .pi-header ) {
+	margin: 0;
+	font-weight: var( --font-weight-semi-bold );
+	line-height: 1.4;
+	text-align: center;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-title {
+	padding: 10px;
+	font-size: 1.2em;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-header {
+	padding: 4px 9px;
+	font-size: 1em;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-navigation {
+	padding: 1px 5px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-data {
+	padding: 0;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-data > .pi-data-label {
+	margin: 0;
+	padding: 0.55em 0.65rem 0.45em 0.35rem;
+	font-size: 0.75rem;
+	line-height: 1.35;
+	text-align: right;
+	hyphens: none;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-data > .pi-data-value {
+	margin: 0;
+	padding: 0.4em 0.5rem;
+	line-height: 1.35;
+	hyphens: none;
+}
+
+/* Folded {{collapsible navfobox}} sections leave no empty strips behind */
+.skin-citizen-tardis .collapsible-navfobox .portable-infobox :is( .pi-header, .pi-navigation ):has( > .mw-collapsed:only-child ) {
+	padding-block: 0;
+	border: 0;
+}
+
+/* The video's title covers its picture at this size */
+.skin-citizen-tardis .portable-infobox .embedvideo-loader__title {
+	display: none;
+}
+
+.skin-citizen-tardis .portable-infobox .pi-data-value .embedvideo {
+	margin: auto !important;
+}
+
+/* Phones: the infobox and its pictures use the width of the page */
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .portable-infobox {
+		float: none;
+		clear: both;
+		width: 100% !important;
+		max-width: 400px;
+		margin-inline: auto;
+	}
+
+	.skin-citizen-tardis .portable-infobox .pi-image,
+	.skin-citizen-tardis .portable-infobox .pi-image > a {
+		display: block;
+		width: 100%;
+	}
+
+	.skin-citizen-tardis .portable-infobox img.pi-image-thumbnail,
+	.skin-citizen-tardis .portable-infobox :is( .info-pic, .info-pic2 ) img {
+		width: 100% !important;
+		max-width: 100% !important;
+		height: auto !important;
+	}
+
+	.skin-citizen-tardis .portable-infobox :is( .embedvideo, .embedvideo-wrapper ) {
+		width: 100% !important;
+		height: auto !important;
+		aspect-ratio: 16 / 9;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Rotating infobox pictures ({{Malikapic}} and similar): up to 13 pictures,
+ * each faded in for ten seconds of a 130-second loop.
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis :is( .info-pic, .info-pic2 ) {
+	text-align: center;
+}
+
+.skin-citizen-tardis :is( .info-pic, .info-pic2 ) img {
+	width: 250px;
+	height: auto !important;
+}
+
+.skin-citizen-tardis .dissolve {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	max-width: 250px;
+	margin-inline: auto;
+	aspect-ratio: 16 / 9;
+}
+
+.skin-citizen-tardis .dissolve .item {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	animation: tardis-dissolve 130s linear infinite;
+}
+
+.skin-citizen-tardis .dissolve .item:nth-child( 2 ) { animation-delay: 10s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 3 ) { animation-delay: 20s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 4 ) { animation-delay: 30s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 5 ) { animation-delay: 40s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 6 ) { animation-delay: 50s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 7 ) { animation-delay: 60s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 8 ) { animation-delay: 70s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 9 ) { animation-delay: 80s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 10 ) { animation-delay: 90s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 11 ) { animation-delay: 100s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 12 ) { animation-delay: 110s; }
+.skin-citizen-tardis .dissolve .item:nth-child( 13 ) { animation-delay: 120s; }
+
+@keyframes tardis-dissolve {
+	7.69%, 15.38%, 23.08%, 30.77%, 38.46%, 46.15%, 53.85%, 61.54%, 69.23%, 76.92%, 84.61%, 92.3%, 100% { opacity: 0; }
+	11%, 20%, 27%, 33%, 41%, 50%, 57%, 66%, 72%, 80%, 89%, 96% { opacity: 1; }
+}
+
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .portable-infobox .dissolve {
+		max-width: none;
+	}
+}
+
+/* Show one still picture to readers who ask for less motion */
+@media ( prefers-reduced-motion: reduce ) {
+	.skin-citizen-tardis .dissolve .item {
+		animation: none;
+	}
+
+	.skin-citizen-tardis .dissolve .item:first-child {
+		opacity: 1;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Tables: lines between columns as well as rows
+ * ------------------------------------------------------------------------- */
+.skin-citizen-tardis .wikitable:not( #grid ) > * > tr > :is( th, td ) {
+	border-inline: 2px solid var( --border-color-base );
+}
+
+.skin-citizen-tardis .wikitable:not( #grid ) > * > tr + tr > :is( th, td ),
+.skin-citizen-tardis .wikitable:not( #grid ) > thead + tbody > tr:first-child > :is( th, td ) {
+	border-top: 2px solid var( --border-color-base );
+}
+
+/* The table draws its own outer edge */
+.skin-citizen-tardis .wikitable:not( #grid ) > :is( thead, tbody, tfoot ) {
+	border-inline: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+ * Small things
+ * ------------------------------------------------------------------------- */
+
+/* {{Spotify}}: under the infobox */
+.skin-citizen-tardis .mw-parser-output .spotify-thumb {
+	float: right;
+	clear: right;
+	width: 252px;
+	max-width: 100%;
+	margin: 0 0 var( --space-sm ) var( --space-md );
+}
+
+@media ( max-width: 719.98px ) {
+	.skin-citizen-tardis .mw-parser-output .spotify-thumb {
+		float: none !important;
+		margin: 0 auto var( --space-md ) !important;
+	}
+}
+
+/* Create and search boxes have a set number of characters, too wide for phones */
+.skin-citizen-tardis .mw-parser-output :is( .createbox, .searchbox, .mw-inputbox-form ) input[type='text'],
+.skin-citizen-tardis .mw-parser-output .mw-inputbox-form .cdx-text-input {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.skin-citizen-tardis .mw-parser-output .mw-inputbox-centered input {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+/* Links that look external but stay on the wiki */
+.skin-citizen-tardis .NWLH a.external::after {
+	display: none;
+}
+
+.skin-citizen-tardis .nowraplinks a {
+	white-space: nowrap;
+}
+
+/* {{TriggerImage}}: hidden until clicked */
+.skin-citizen-tardis .trigger {
+	position: relative;
+}
+
+.skin-citizen-tardis .trigger .trigger-warning {
+	position: absolute;
+	width: 180px;
+	padding: 15px 0;
+	text-align: center;
+}
+
+.skin-citizen-tardis .trigger a {
+	position: relative;
+	z-index: 1;
+	display: inline-block;
+	border: 2px solid var( --border-color-base );
+}
+
+.skin-citizen-tardis .trigger img {
+	visibility: hidden;
+}
+
+
+/* The wiki's "upload a better version" button is a full sentence */
+.skin-citizen-tardis #mw-imagepage-reupload-link .cdx-button {
+	max-width: 100%;
+	height: auto;
+	padding-block: var( --space-xs );
+	white-space: normal;
+	text-align: start;
+}

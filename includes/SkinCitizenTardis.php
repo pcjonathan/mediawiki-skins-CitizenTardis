@@ -218,6 +218,28 @@ class SkinCitizenTardis extends SkinMustache {
 	}
 
 	/**
+	 * On-wiki gadget stylesheets that this skin replaces with its own CSS. They were
+	 * written for older skins and fight this one, so they are dropped from the page.
+	 */
+	private const LEGACY_STYLE_MODULES = [ 'ext.gadget.modularStyles' ];
+
+	/**
+	 * Gadgets queues its stylesheets in BeforePageDisplay, which runs after the
+	 * skin's own hooks; this runs later, before the page head is built.
+	 * OutputPage has no way to remove a queued module, hence the bound closure.
+	 */
+	public function generateHTML() {
+		$out = $this->getOutput();
+		$drop = self::LEGACY_STYLE_MODULES;
+		\Closure::bind( static function () use ( $out, $drop ) {
+			foreach ( $drop as $module ) {
+				unset( $out->mModuleStyles[$module] );
+			}
+		}, null, OutputPage::class )->__invoke();
+		return parent::generateHTML();
+	}
+
+	/**
 	 * @inheritDoc
 	 */
 	public function getTemplateData(): array {

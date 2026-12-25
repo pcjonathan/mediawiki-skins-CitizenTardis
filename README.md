@@ -36,4 +36,5 @@ The fork is kept small so that upstream changes are easy to bring in.
 * Main page, menu footer bar and other Tardis Wiki styling in `resources/skins.citizen-tardis.wiki/`.
 * "Image dimming" removed from the preferences panel.
 * A fix for the table of contents highlighting the wrong section.
+* `template-styles.css`: styles for the wiki's own templates, in place of the `modularStyles` gadget, which this skin does not load.
 * `legacy-gadgets.css` and `legacyGadgets.js`: compatibility for older on-wiki gadgets. They are clearly marked and can be deleted when those gadgets are retired.
