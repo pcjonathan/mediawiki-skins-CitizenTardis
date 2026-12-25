@@ -305,7 +305,7 @@
 	text-align: center;
 	color: var( --color-base );
 	background: var( --color-surface-2 );
-	border: 1px solid var( --border-color-base );
+	border: 1px solid var( --color-tardis-border );
 	border-radius: var( --border-radius-medium ) !important;
 	border-spacing: 0;
 }
@@ -884,6 +884,12 @@
 	border-top: 2px solid var( --border-color-base );
 }
 
+/* Header cells in the title band's colour. Templates that set their own win. */
+.skin-citizen-tardis .wikitable:not( #grid ) > * > tr > th {
+	color: var( --color-emphasized );
+	background-color: var( --color-tardis-band );
+}
+
 /* The table draws its own outer edge */
 .skin-citizen-tardis .wikitable:not( #grid ) > :is( thead, tbody, tfoot ) {
 	border-inline: hidden;
@@ -920,6 +926,48 @@
 .skin-citizen-tardis .mw-parser-output .mw-inputbox-centered input {
 	box-sizing: border-box;
 	max-width: 100%;
+}
+
+/* {{Color}}: swatches in a table's colour key */
+.skin-citizen-tardis .mw-parser-output #block {
+	box-sizing: border-box;
+	width: 100px;
+	max-width: 100%;
+	height: 30px;
+	margin: 5px;
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+}
+
+/* {{Key}}: a key on the keyboard */
+.skin-citizen-tardis .mw-parser-output :is( .key, #key ) {
+	margin: 2px;
+	padding: 2px 5px;
+	font-size: 0.9em;
+	font-weight: var( --font-weight-semi-bold );
+	background: var( --color-surface-2 );
+	border: 1px solid var( --border-color-base );
+	border-radius: var( --border-radius-base );
+}
+
+/* {{Summ}}: the summary at the top of policy pages */
+.skin-citizen-tardis .mw-parser-output #mos-summary {
+	margin: var( --space-md ) 0 var( --space-lg );
+	padding: var( --space-sm ) var( --space-md );
+	font-size: 1.25em;
+	font-style: italic;
+	line-height: 1.5;
+	border-bottom: 2px solid var( --border-color-base );
+}
+
+/* Warnings above the edit box */
+.skin-citizen-tardis div.warning {
+	margin-block: var( --space-md );
+	padding: 0.5em 1em;
+	font-weight: var( --font-weight-semi-bold );
+	color: var( --color-destructive );
+	border: 1px solid currentColor;
+	border-radius: var( --border-radius-medium );
 }
 
 /* Links that look external but stay on the wiki */

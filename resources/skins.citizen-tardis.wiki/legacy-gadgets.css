@@ -210,7 +210,7 @@
 	overflow: hidden;
 	color: var( --color-base );
 	background: var( --pi-background );
-	border: 1px solid var( --pi-border-color );
+	border: 1px solid var( --color-tardis-border );
 	border-radius: var( --border-radius-medium );
 }
 
@@ -321,16 +321,31 @@
 /* Band colour for infobox titles: Tardis blue, lighter on the light theme */
 :root {
 	--color-tardis-band: #c9d6ec;
+	--color-tardis-border: #8b98b8;
+	--color-navbox-title: #cdcaf0;
+	--color-navbox-group: #dcdaf6;
+	--color-navbox-subgroup: #e7e6fa;
+	--color-navbox-border: #a5a0d6;
 }
 
 :root.skin-theme-clientpref-night,
 :root.skin-theme-clientpref-black {
 	--color-tardis-band: #12305e;
+	--color-tardis-border: #b4bccd;
+	--color-navbox-title: #322b69;
+	--color-navbox-group: #272354;
+	--color-navbox-subgroup: #1e1d45;
+	--color-navbox-border: #57509a;
 }
 
 @media ( prefers-color-scheme: dark ) {
 	:root.skin-theme-clientpref-os {
 		--color-tardis-band: #12305e;
+		--color-tardis-border: #b4bccd;
+		--color-navbox-title: #322b69;
+		--color-navbox-group: #272354;
+		--color-navbox-subgroup: #1e1d45;
+		--color-navbox-border: #57509a;
 	}
 }
 
@@ -426,24 +441,23 @@
 .skin-citizen-tardis .mw-parser-output table.navbox {
 	color: var( --color-base );
 	background: var( --color-surface-1 ) !important;
-	border: 1px solid var( --border-color-base );
+	border: 1px solid var( --color-navbox-border );
 	box-shadow: none;
 }
 
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-title,
 .skin-citizen-tardis .mw-parser-output table.navbox th {
 	color: var( --color-emphasized ) !important;
-	background: var( --color-tardis-band ) !important;
+	background: var( --color-navbox-title ) !important;
 }
 
-/* Group labels and above/below rows match the infobox labels: a quiet
- * surface rather than a second band, so only the title carries colour */
+/* Group labels and above/below rows: the title's purple, a step quieter */
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-group,
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-abovebelow {
 	font-size: 0.875em;
 	font-weight: 700;
 	color: var( --color-emphasized ) !important;
-	background: var( --color-surface-2 ) !important;
+	background: var( --color-navbox-group ) !important;
 }
 
 /* The gadget's fonts (Maven Pro, Rubik) are not loaded here and fall back to
@@ -475,11 +489,17 @@
 
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-group,
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-list {
-	padding: 0.35em 0.75em !important;
+	padding: 0.5em 0.9em !important;
+	line-height: 1.6;
 }
 
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-list {
-	border-left: 1px solid var( --border-color-base ) !important;
+	border-left: 1px solid var( --color-navbox-border ) !important;
+}
+
+/* A line between groups */
+.skin-citizen-tardis .mw-parser-output table.navbox tr + tr > :is( .navbox-group, .navbox-list, .navbox-abovebelow ) {
+	border-top: 1px solid var( --color-navbox-border ) !important;
 }
 
 .skin-citizen-tardis .mw-parser-output table.navbox .navbar,
@@ -491,7 +511,7 @@
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-subgroup .navbox-title,
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-subgroup .navbox-group,
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-subgroup .navbox-abovebelow {
-	background: var( --color-surface-3 ) !important;
+	background: var( --color-navbox-subgroup ) !important;
 }
 
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-list,
@@ -518,6 +538,11 @@
 .skin-citizen-tardis .mw-parser-output table.navbox .navbox-abovebelow a:not( .new ),
 .skin-citizen-tardis .mw-parser-output table.navbox .selflink {
 	color: var( --color-emphasized ) !important;
+}
+
+/* Some navboxes set white text inline, for backgrounds that are gone here */
+.skin-citizen-tardis .mw-parser-output table.navbox span[ style*='color:white' ] {
+	color: inherit !important;
 }
 
 /* show/hide toggles sit in the title band, so they take the band's text colour */
