@@ -216,6 +216,10 @@ class SkinHooks implements
 			// Only reachable once upload moves into the sidebar upstream (T417298);
 			// until then the toolbox copy is decorated in moveUploadToSiteTools()
 			't-upload' => 'upload',
+			// Tardis Wiki's own entries in MediaWiki:Sidebar
+			'n-Images' => 'imageGallery',
+			'n-Guides' => 'book',
+			'n-Donate' => 'heart',
 		];
 
 		foreach ( $bar as &$menu ) {
